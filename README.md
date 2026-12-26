@@ -60,6 +60,8 @@ python -m pip install -r requirements.txt
    python benchmark.py --quick
    ```
 
+   ![Quick benchmark run](screenshots/01_benchmark_quick_run.png)
+
 3. Run the full experiment, then draw the figures:
 
    ```bash
@@ -130,6 +132,14 @@ Mean time in milliseconds with 500,000 orders, with the speedup over no index in
 - Single-column indexes were slightly faster in MySQL Q1 and Q2 at this size, so compound indexes are not always the best choice.
 - In MySQL Q3, single-column indexes were slower than no index. The optimizer estimated that 249,721 orders were delivered, but the real number was 360,515, and it chose the `status` index instead of the date index.
 
+The MySQL plans for Q3 show this. The `key` column is the index that was chosen and `rows` is the estimated number of rows to read:
+
+![MySQL plans for Q3](screenshots/05_mysql_q3_plans.png)
+
+MongoDB chose the date index for the same query:
+
+![MongoDB plans for Q3](screenshots/06_mongodb_q3_plans.png)
+
 ### Optimizer plan choice
 
 ![Optimizer plan choice](results/20261226_203627/figures/fig3_plan_choice.png)
@@ -154,6 +164,8 @@ Compound indexes used the most storage and made insertion slower, especially in 
 
 Both databases rejected all five invalid orders. MySQL also blocked the read-only user from inserting and deleting orders. MongoDB only blocked this user when it was started with `--auth`, because access control is turned off by default.
 
+![Integrity and access checks with the default MongoDB settings](screenshots/02_integrity_access_check.png)
+
 ## 9. Result Files
 
 | File | Description |
@@ -173,12 +185,12 @@ Both databases rejected all five invalid orders. MySQL also blocked the read-onl
 
 | File | Shows |
 | --- | --- |
-| `01_benchmark_quick_run.png` | A short `--quick` run with 1,000 orders |
-| `02_integrity_access_check.png` | Integrity and access checks with the default MongoDB settings |
-| `03_query_results_500k.png` | Recorded index strategy results for 500,000 orders |
-| `04_plan_choice_results.png` | Recorded plan choice results |
-| `05_mysql_q3_plans.png` | MySQL plans for Q3 with each index strategy |
-| `06_mongodb_q3_plans.png` | MongoDB plans for Q3 with each index strategy |
+| [`01_benchmark_quick_run.png`](screenshots/01_benchmark_quick_run.png) | A short `--quick` run with 1,000 orders |
+| [`02_integrity_access_check.png`](screenshots/02_integrity_access_check.png) | Integrity and access checks with the default MongoDB settings |
+| [`03_query_results_500k.png`](screenshots/03_query_results_500k.png) | Recorded index strategy results for 500,000 orders |
+| [`04_plan_choice_results.png`](screenshots/04_plan_choice_results.png) | Recorded plan choice results |
+| [`05_mysql_q3_plans.png`](screenshots/05_mysql_q3_plans.png) | MySQL plans for Q3 with each index strategy |
+| [`06_mongodb_q3_plans.png`](screenshots/06_mongodb_q3_plans.png) | MongoDB plans for Q3 with each index strategy |
 
 ## 11. Limitations
 
