@@ -1,6 +1,6 @@
 # Query Processing and Optimization in MySQL and MongoDB
 
-## 1. Overview
+## 1. About the Project
 
 This project measures how index design and optimizer plan choice affect query performance in MySQL and MongoDB. The same synthetic online store data is loaded into both databases, and the same four queries are run with three index strategies:
 
@@ -16,7 +16,7 @@ There are two experiments and one supporting check:
 2. **Optimizer plan choice:** whether each optimizer picks the faster plan as a filter matches more rows. MySQL estimates the cost of each plan, while MongoDB tries candidate plans for a short period and keeps the best one.
 3. **Integrity and access control:** whether both databases reject invalid orders and block changes from a read-only user.
 
-## 2. Files
+## 2. Repository Structure
 
 | File | Description |
 | --- | --- |
@@ -29,29 +29,32 @@ There are two experiments and one supporting check:
 | `plot_results.py` | Draws the figures |
 | `dataset/` | Generated data, one folder per dataset size |
 | `results/` | Results used in the report |
+| `screenshots/` | Captures of the scripts, result tables and execution plans |
 
-## 3. Requirements
+## 3. Software
 
-- Python 3.11 or later
-- MySQL Server (8.0.44 used in the study)
-- MongoDB Community Server (9.0.9 used in the study)
+| Software | Version tested |
+| --- | --- |
+| Python | 3.11.9 |
+| MySQL | 8.0.44 |
+| MongoDB Community | 9.0.9 |
 
-Install the Python libraries:
+The Python packages are listed in `requirements.txt`:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## 4. How to Run
+## 4. Reproducing the Experiments
 
-1. Start MySQL on port `3306` and MongoDB on port `27017`. The study used the default settings except for the memory cache, which was set to 1 GB in both databases so that neither had an advantage:
+1. Start both servers on their standard ports. We kept the default settings apart from the memory cache, which was set to 1 GB on each side so that neither database had an advantage:
 
    ```bash
    mysqld --innodb-buffer-pool-size=1G
    mongod --dbpath <data folder> --wiredTigerCacheSizeGB 1
    ```
 
-2. Check the setup with a short run. Enter the MySQL root password when asked.
+2. Try a short run on the smallest dataset first. It asks for the MySQL password unless `MYSQL_PASSWORD` is set.
 
    ```bash
    python benchmark.py --quick
@@ -151,7 +154,7 @@ Compound indexes used the most storage and made insertion slower, especially in 
 
 Both databases rejected all five invalid orders. MySQL also blocked the read-only user from inserting and deleting orders. MongoDB only blocked this user when it was started with `--auth`, because access control is turned off by default.
 
-## 9. Output Files
+## 9. Result Files
 
 | File | Description |
 | --- | --- |
@@ -161,12 +164,23 @@ Both databases rejected all five invalid orders. MySQL also blocked the read-onl
 | `plan_choice_summary.csv` | Forced plans compared with the plan picked by the optimizer |
 | `index_costs.csv` | Index size, build time and insertion time |
 | `execution_plans.json` | Execution plans from both optimizers |
-| `experiment_settings.json` | Database versions, settings and system information |
+| `experiment_settings.json` | The exact setup behind the results: software versions, cache sizes, indexes and seeds |
 | `figures/` | The four figures |
 | `integrity_access.csv` | Checks with the default MongoDB settings |
 | `integrity_access_with_mongodb_auth.csv` | Checks with MongoDB access control turned on |
 
-## 10. Limitations
+## 10. Screenshots
+
+| File | Shows |
+| --- | --- |
+| `01_benchmark_quick_run.png` | A short `--quick` run with 1,000 orders |
+| `02_integrity_access_check.png` | Integrity and access checks with the default MongoDB settings |
+| `03_query_results_500k.png` | Recorded index strategy results for 500,000 orders |
+| `04_plan_choice_results.png` | Recorded plan choice results |
+| `05_mysql_q3_plans.png` | MySQL plans for Q3 with each index strategy |
+| `06_mongodb_q3_plans.png` | MongoDB plans for Q3 with each index strategy |
+
+## 11. Limitations
 
 - The data is synthetic and the tests ran on one laptop with a single client, so the results do not cover concurrent users or distributed databases.
 - All data fitted in memory. Results may differ when data has to be read from disk.

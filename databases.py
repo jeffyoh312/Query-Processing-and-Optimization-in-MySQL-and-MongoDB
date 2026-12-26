@@ -75,7 +75,7 @@ def connect_mysql():
     user = os.getenv('MYSQL_USER', 'root')
     password = os.getenv('MYSQL_PASSWORD')
     if password is None:
-        password = getpass.getpass(f'MySQL password for {user} (Enter if blank): ')
+        password = getpass.getpass(f'Password for MySQL user "{user}" (leave empty if none): ')
     return mysql.connector.connect(host=os.getenv('MYSQL_HOST', '127.0.0.1'),
                                    port=int(os.getenv('MYSQL_PORT', '3306')),
                                    user=user, password=password, autocommit=True)
