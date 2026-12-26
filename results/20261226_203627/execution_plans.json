@@ -1,0 +1,4117 @@
+[
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.order_date DESC  (cost=102 rows=1000) (actual time=2.08..2.08 rows=8 loops=1)",
+      "    -> Filter: (orders_none.customer_id = 23)  (cost=102 rows=1000) (actual time=0.263..2.03 rows=8 loops=1)",
+      "        -> Table scan on orders_none  (cost=102 rows=1000) (actual time=0.164..1.71 rows=1000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.order_date DESC  (cost=2.8 rows=8) (actual time=0.189..0.192 rows=8 loops=1)",
+      "    -> Index lookup on orders_single using idx_customer (customer_id=23)  (cost=2.8 rows=8) (actual time=0.112..0.128 rows=8 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": [
+      "-> Index lookup on orders_compound using idx_q1 (customer_id=23) (reverse)  (cost=2.8 rows=8) (actual time=0.121..0.188 rows=8 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=102 rows=20) (actual time=2.2..2.21 rows=16 loops=1)",
+      "    -> Sort: orders_none.total_cents DESC, limit input to 20 row(s) per chunk  (cost=102 rows=1000) (actual time=2.2..2.2 rows=16 loops=1)",
+      "        -> Filter: ((orders_none.`status` = 'Returned') and (orders_none.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=102 rows=1000) (actual time=1.55..2.15 rows=16 loops=1)",
+      "            -> Table scan on orders_none  (cost=102 rows=1000) (actual time=0.16..1.74 rows=1000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=5.5 rows=20) (actual time=0.363..0.373 rows=16 loops=1)",
+      "    -> Sort: orders_single.total_cents DESC, limit input to 20 row(s) per chunk  (cost=5.5 rows=32) (actual time=0.361..0.366 rows=16 loops=1)",
+      "        -> Filter: ((orders_single.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=5.5 rows=32) (actual time=0.207..0.305 rows=16 loops=1)",
+      "            -> Index lookup on orders_single using idx_status (status='Returned')  (cost=5.5 rows=32) (actual time=0.181..0.283 rows=32 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=7.46 rows=16) (actual time=0.302..0.311 rows=16 loops=1)",
+      "    -> Sort: orders_compound.total_cents DESC, limit input to 20 row(s) per chunk  (cost=7.46 rows=16) (actual time=0.3..0.305 rows=16 loops=1)",
+      "        -> Index range scan on orders_compound using idx_q3 over (status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00'), with index condition: ((orders_compound.`status` = 'Returned') and (orders_compound.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=7.46 rows=16) (actual time=0.215..0.239 rows=16 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.category  (actual time=2.96..2.96 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=2.9..2.91 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=2.9..2.9 rows=6 loops=1)",
+      "            -> Filter: ((orders_none.`status` = 'Delivered') and (orders_none.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=102 rows=11.1) (actual time=2.02..2.64 rows=60 loops=1)",
+      "                -> Table scan on orders_none  (cost=102 rows=1000) (actual time=0.193..1.8 rows=1000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.category  (actual time=1.25..1.25 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=1.18..1.18 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=1.17..1.17 rows=6 loops=1)",
+      "            -> Filter: (orders_single.`status` = 'Delivered')  (cost=37.6 rows=61.7) (actual time=0.188..0.891 rows=60 loops=1)",
+      "                -> Index range scan on orders_single using idx_date over ('2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00'), with index condition: ((orders_single.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=37.6 rows=83) (actual time=0.183..0.81 rows=83 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: orders_compound.category  (actual time=0.709..0.712 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=0.65..0.657 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=0.645..0.645 rows=6 loops=1)",
+      "            -> Filter: ((orders_compound.`status` = 'Delivered') and (orders_compound.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=12.6 rows=60) (actual time=0.109..0.389 rows=60 loops=1)",
+      "                -> Covering index range scan on orders_compound using idx_q3 over (status = 'Delivered' AND '2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00')  (cost=12.6 rows=60) (actual time=0.0997..0.293 rows=60 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: c.city  (actual time=2.8..2.8 rows=3 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=2.75..2.76 rows=3 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=2.75..2.75 rows=3 loops=1)",
+      "            -> Nested loop inner join  (cost=102 rows=1.11) (actual time=1.94..2.69 rows=3 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=102 rows=1.11) (actual time=1.9..2.63 rows=3 loops=1)",
+      "                    -> Table scan on o  (cost=102 rows=1000) (actual time=0.187..2.2 rows=1000 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.34 rows=1) (actual time=0.0153..0.0155 rows=1 loops=3)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: c.city  (actual time=1.02..1.02 rows=3 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=0.974..0.978 rows=3 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=0.968..0.968 rows=3 loops=1)",
+      "            -> Nested loop inner join  (cost=2.91 rows=1.25) (actual time=0.72..0.903 rows=3 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=2.47 rows=1.25) (actual time=0.699..0.866 rows=3 loops=1)",
+      "                    -> Intersect rows sorted by row ID  (cost=2.47 rows=4.67) (actual time=0.364..0.842 rows=5 loops=1)",
+      "                        -> Index range scan on o using idx_status over (status = 'Returned')  (cost=0.331 rows=32) (actual time=0.204..0.277 rows=32 loops=1)",
+      "                        -> Index range scan on o using idx_category over (category = 'Electronics')  (cost=0.799 rows=146) (actual time=0.0837..0.459 rows=144 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.33 rows=1) (actual time=0.0096..0.00983 rows=1 loops=3)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 1000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: c.city  (actual time=0.28..0.282 rows=3 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=0.227..0.232 rows=3 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=0.222..0.222 rows=3 loops=1)",
+      "            -> Nested loop inner join  (cost=1.92 rows=3) (actual time=0.123..0.158 rows=3 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=0.873 rows=3) (actual time=0.0914..0.108 rows=3 loops=1)",
+      "                    -> Covering index range scan on o using idx_q4 over (category = 'Electronics' AND status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00')  (cost=0.873 rows=3) (actual time=0.0818..0.0924 rows=3 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.283 rows=1) (actual time=0.0139..0.0141 rows=1 loops=3)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "customer_id": {
+                "$eq": 23
+              }
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 8,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "customer_id": 1
+              },
+              "indexName": "idx_customer",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "customer_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "customer_id": [
+                  "[23, 23]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "order_date": true,
+          "status": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "customer_id": 1,
+              "order_date": 1
+            },
+            "indexName": "idx_q1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "customer_id": [],
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {
+              "customer_id": [
+                "[23, 23]"
+              ],
+              "order_date": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "customer_id": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "total_cents": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "status": {
+                    "$eq": "Returned"
+                  }
+                },
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 16,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "customer_id": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "total_cents": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "simple",
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "$and": [
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "status": 1
+              },
+              "indexName": "idx_status",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "status": [
+                  "[\"Returned\", \"Returned\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 16,
+      "totalKeysExamined": 32,
+      "totalDocsExamined": 32
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "LIMIT",
+        "limitAmount": 20,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "customer_id": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_compound",
+              "keyPattern": {
+                "status": 1,
+                "total_cents": 1,
+                "order_date": 1
+              },
+              "indexName": "idx_q2",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "total_cents": [],
+                "order_date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {
+                "status": [
+                  "[\"Returned\", \"Returned\"]"
+                ],
+                "total_cents": [
+                  "[MaxKey, MinKey]"
+                ],
+                "order_date": [
+                  "(new Date(1767225600000), new Date(1735689600000)]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 16,
+      "totalKeysExamined": 33,
+      "totalDocsExamined": 16
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "planNodeId": 1,
+          "filter": {
+            "$and": [
+              {
+                "status": {
+                  "$eq": "Delivered"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2025-07-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-04-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 6,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 4,
+        "inputStage": {
+          "stage": "FETCH",
+          "planNodeId": 2,
+          "filter": {
+            "status": {
+              "$eq": "Delivered"
+            }
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "order_date": 1
+            },
+            "indexName": "idx_date",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 83,
+      "totalDocsExamined": 83
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "PROJECTION_COVERED",
+          "planNodeId": 2,
+          "transformBy": {
+            "category": true,
+            "total_cents": true,
+            "_id": false
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "status": 1,
+              "order_date": 1,
+              "category": 1,
+              "total_cents": 1
+            },
+            "indexName": "idx_q3",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "order_date": [],
+              "category": [],
+              "total_cents": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Delivered\", \"Delivered\"]"
+              ],
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ],
+              "category": [
+                "[MinKey, MaxKey]"
+              ],
+              "total_cents": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 60,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "status": {
+                  "$eq": "Returned"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 3,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "status": 1
+            },
+            "indexName": "idx_status",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Returned\", \"Returned\"]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 3,
+      "totalKeysExamined": 32,
+      "totalDocsExamined": 32
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 1000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_COVERED",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "keyPattern": {
+            "category": 1,
+            "status": 1,
+            "order_date": 1,
+            "customer_id": 1,
+            "total_cents": 1
+          },
+          "indexName": "idx_q4",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": [],
+            "status": [],
+            "order_date": [],
+            "customer_id": [],
+            "total_cents": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"Electronics\", \"Electronics\"]"
+            ],
+            "status": [
+              "[\"Returned\", \"Returned\"]"
+            ],
+            "order_date": [
+              "[new Date(1735689600000), new Date(1767225600000))"
+            ],
+            "customer_id": [
+              "[MinKey, MaxKey]"
+            ],
+            "total_cents": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 3,
+      "totalKeysExamined": 3,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.order_date DESC  (cost=995 rows=9712) (actual time=18.1..18.1 rows=7 loops=1)",
+      "    -> Filter: (orders_none.customer_id = 78)  (cost=995 rows=9712) (actual time=0.997..18 rows=7 loops=1)",
+      "        -> Table scan on orders_none  (cost=995 rows=9712) (actual time=0.59..15.3 rows=10000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.order_date DESC  (cost=2.45 rows=7) (actual time=0.185..0.188 rows=7 loops=1)",
+      "    -> Index lookup on orders_single using idx_customer (customer_id=78)  (cost=2.45 rows=7) (actual time=0.111..0.127 rows=7 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": [
+      "-> Index lookup on orders_compound using idx_q1 (customer_id=78) (reverse)  (cost=2.45 rows=7) (actual time=0.109..0.168 rows=7 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=995 rows=20) (actual time=19.3..19.3 rows=20 loops=1)",
+      "    -> Sort: orders_none.total_cents DESC, limit input to 20 row(s) per chunk  (cost=995 rows=9712) (actual time=19.3..19.3 rows=20 loops=1)",
+      "        -> Filter: ((orders_none.`status` = 'Returned') and (orders_none.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=995 rows=9712) (actual time=13.3..19.2 rows=97 loops=1)",
+      "            -> Table scan on orders_none  (cost=995 rows=9712) (actual time=0.581..15.2 rows=10000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=83.1 rows=20) (actual time=2.16..2.17 rows=20 loops=1)",
+      "    -> Sort: orders_single.total_cents DESC, limit input to 20 row(s) per chunk  (cost=83.1 rows=298) (actual time=2.15..2.16 rows=20 loops=1)",
+      "        -> Filter: ((orders_single.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=83.1 rows=298) (actual time=1.48..2.03 rows=97 loops=1)",
+      "            -> Index lookup on orders_single using idx_status (status='Returned')  (cost=83.1 rows=298) (actual time=0.235..1.9 rows=298 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=43.9 rows=20) (actual time=1.01..1.03 rows=20 loops=1)",
+      "    -> Sort: orders_compound.total_cents DESC, limit input to 20 row(s) per chunk  (cost=43.9 rows=97) (actual time=1.01..1.02 rows=20 loops=1)",
+      "        -> Index range scan on orders_compound using idx_q3 over (status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00'), with index condition: ((orders_compound.`status` = 'Returned') and (orders_compound.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=43.9 rows=97) (actual time=0.223..0.877 rows=97 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.category  (actual time=26.2..26.2 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=26.2..26.2 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=26.2..26.2 rows=6 loops=1)",
+      "            -> Filter: ((orders_none.`status` = 'Delivered') and (orders_none.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=995 rows=108) (actual time=17.8..24.5 rows=556 loops=1)",
+      "                -> Table scan on orders_none  (cost=995 rows=9712) (actual time=0.577..16.5 rows=10000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.category  (actual time=7.99..7.99 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=7.92..7.93 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=7.92..7.92 rows=6 loops=1)",
+      "            -> Filter: (orders_single.`status` = 'Delivered')  (cost=355 rows=585) (actual time=0.517..6.1 rows=556 loops=1)",
+      "                -> Index range scan on orders_single using idx_date over ('2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00'), with index condition: ((orders_single.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=355 rows=788) (actual time=0.512..5.39 rows=788 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: orders_compound.category  (actual time=3.93..3.93 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=3.88..3.88 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=3.87..3.87 rows=6 loops=1)",
+      "            -> Filter: ((orders_compound.`status` = 'Delivered') and (orders_compound.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=115 rows=556) (actual time=0.156..2.3 rows=556 loops=1)",
+      "                -> Covering index range scan on orders_compound using idx_q3 over (status = 'Delivered' AND '2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00')  (cost=115 rows=556) (actual time=0.148..1.53 rows=556 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: c.city  (actual time=24.6..24.6 rows=7 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=24.5..24.5 rows=7 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=24.5..24.5 rows=7 loops=1)",
+      "            -> Nested loop inner join  (cost=999 rows=10.8) (actual time=19.4..24.4 rows=13 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=995 rows=10.8) (actual time=19.4..24.2 rows=13 loops=1)",
+      "                    -> Table scan on o  (cost=995 rows=9712) (actual time=0.657..20.4 rows=10000 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.259 rows=1) (actual time=0.00832..0.00847 rows=1 loops=13)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: c.city  (actual time=4.53..4.53 rows=7 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=4.5..4.5 rows=7 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=4.5..4.5 rows=7 loops=1)",
+      "            -> Nested loop inner join  (cost=29.2 rows=16.7) (actual time=3.8..4.42 rows=13 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=23.3 rows=16.7) (actual time=3.78..4.36 rows=13 loops=1)",
+      "                    -> Intersect rows sorted by row ID  (cost=23.3 rows=48.4) (actual time=0.464..4.25 rows=52 loops=1)",
+      "                        -> Index range scan on o using idx_status over (status = 'Returned')  (cost=1.02 rows=298) (actual time=0.189..0.718 rows=298 loops=1)",
+      "                        -> Index range scan on o using idx_category over (category = 'Electronics')  (cost=6.22 rows=1577) (actual time=0.172..2.95 rows=1573 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.256 rows=1) (actual time=0.00345..0.00352 rows=1 loops=13)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 10000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: c.city  (actual time=0.224..0.225 rows=7 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=0.2..0.202 rows=7 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=0.199..0.199 rows=7 loops=1)",
+      "            -> Nested loop inner join  (cost=7.49 rows=13) (actual time=0.061..0.139 rows=13 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=2.94 rows=13) (actual time=0.0486..0.0822 rows=13 loops=1)",
+      "                    -> Covering index range scan on o using idx_q4 over (category = 'Electronics' AND status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00')  (cost=2.94 rows=13) (actual time=0.0449..0.0585 rows=13 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.258 rows=1) (actual time=0.00381..0.00384 rows=1 loops=13)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "customer_id": {
+                "$eq": 78
+              }
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 7,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "customer_id": 1
+              },
+              "indexName": "idx_customer",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "customer_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "customer_id": [
+                  "[78, 78]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 7,
+      "totalKeysExamined": 7,
+      "totalDocsExamined": 7
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "order_date": true,
+          "status": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "customer_id": 1,
+              "order_date": 1
+            },
+            "indexName": "idx_q1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "customer_id": [],
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {
+              "customer_id": [
+                "[78, 78]"
+              ],
+              "order_date": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 7,
+      "totalKeysExamined": 7,
+      "totalDocsExamined": 7
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "customer_id": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "total_cents": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "status": {
+                    "$eq": "Returned"
+                  }
+                },
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 20,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "customer_id": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "total_cents": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "simple",
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "$and": [
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "status": 1
+              },
+              "indexName": "idx_status",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "status": [
+                  "[\"Returned\", \"Returned\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 20,
+      "totalKeysExamined": 298,
+      "totalDocsExamined": 298
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "LIMIT",
+        "limitAmount": 20,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "customer_id": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_compound",
+              "keyPattern": {
+                "status": 1,
+                "total_cents": 1,
+                "order_date": 1
+              },
+              "indexName": "idx_q2",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "total_cents": [],
+                "order_date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {
+                "status": [
+                  "[\"Returned\", \"Returned\"]"
+                ],
+                "total_cents": [
+                  "[MaxKey, MinKey]"
+                ],
+                "order_date": [
+                  "(new Date(1767225600000), new Date(1735689600000)]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 20,
+      "totalKeysExamined": 86,
+      "totalDocsExamined": 20
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "planNodeId": 1,
+          "filter": {
+            "$and": [
+              {
+                "status": {
+                  "$eq": "Delivered"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2025-07-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-04-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 6,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 4,
+        "inputStage": {
+          "stage": "FETCH",
+          "planNodeId": 2,
+          "filter": {
+            "status": {
+              "$eq": "Delivered"
+            }
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "order_date": 1
+            },
+            "indexName": "idx_date",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 788,
+      "totalDocsExamined": 788
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "PROJECTION_COVERED",
+          "planNodeId": 2,
+          "transformBy": {
+            "category": true,
+            "total_cents": true,
+            "_id": false
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "status": 1,
+              "order_date": 1,
+              "category": 1,
+              "total_cents": 1
+            },
+            "indexName": "idx_q3",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "order_date": [],
+              "category": [],
+              "total_cents": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Delivered\", \"Delivered\"]"
+              ],
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ],
+              "category": [
+                "[MinKey, MaxKey]"
+              ],
+              "total_cents": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 556,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "status": {
+                  "$eq": "Returned"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 13,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "status": 1
+            },
+            "indexName": "idx_status",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Returned\", \"Returned\"]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 13,
+      "totalKeysExamined": 298,
+      "totalDocsExamined": 298
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 10000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_COVERED",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "keyPattern": {
+            "category": 1,
+            "status": 1,
+            "order_date": 1,
+            "customer_id": 1,
+            "total_cents": 1
+          },
+          "indexName": "idx_q4",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": [],
+            "status": [],
+            "order_date": [],
+            "customer_id": [],
+            "total_cents": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"Electronics\", \"Electronics\"]"
+            ],
+            "status": [
+              "[\"Returned\", \"Returned\"]"
+            ],
+            "order_date": [
+              "[new Date(1735689600000), new Date(1767225600000))"
+            ],
+            "customer_id": [
+              "[MinKey, MaxKey]"
+            ],
+            "total_cents": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 13,
+      "totalKeysExamined": 13,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.order_date DESC  (cost=10088 rows=99841) (actual time=179..179 rows=8 loops=1)",
+      "    -> Filter: (orders_none.customer_id = 818)  (cost=10088 rows=99841) (actual time=14.2..178 rows=8 loops=1)",
+      "        -> Table scan on orders_none  (cost=10088 rows=99841) (actual time=0.602..153 rows=100000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.order_date DESC  (cost=2.8 rows=8) (actual time=0.193..0.196 rows=8 loops=1)",
+      "    -> Index lookup on orders_single using idx_customer (customer_id=818)  (cost=2.8 rows=8) (actual time=0.12..0.135 rows=8 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": [
+      "-> Index lookup on orders_compound using idx_q1 (customer_id=818) (reverse)  (cost=2.8 rows=8) (actual time=0.133..0.22 rows=8 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=10088 rows=20) (actual time=196..196 rows=20 loops=1)",
+      "    -> Sort: orders_none.total_cents DESC, limit input to 20 row(s) per chunk  (cost=10088 rows=99841) (actual time=196..196 rows=20 loops=1)",
+      "        -> Filter: ((orders_none.`status` = 'Returned') and (orders_none.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=10088 rows=99841) (actual time=130..195 rows=1028 loops=1)",
+      "            -> Table scan on orders_none  (cost=10088 rows=99841) (actual time=0.587..157 rows=100000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=2.03 rows=9.99) (actual time=0.505..13.3 rows=20 loops=1)",
+      "    -> Filter: ((orders_single.`status` = 'Returned') and (orders_single.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=2.03 rows=9.99) (actual time=0.502..13.2 rows=20 loops=1)",
+      "        -> Index scan on orders_single using idx_total (reverse)  (cost=2.03 rows=647) (actual time=0.438..12.4 rows=1936 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=463 rows=20) (actual time=9.64..9.65 rows=20 loops=1)",
+      "    -> Sort: orders_compound.total_cents DESC, limit input to 20 row(s) per chunk  (cost=463 rows=1028) (actual time=9.64..9.64 rows=20 loops=1)",
+      "        -> Index range scan on orders_compound using idx_q3 over (status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00'), with index condition: ((orders_compound.`status` = 'Returned') and (orders_compound.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=463 rows=1028) (actual time=0.85..8.89 rows=1028 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.category  (actual time=267..267 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=267..267 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=267..267 rows=6 loops=1)",
+      "            -> Filter: ((orders_none.`status` = 'Delivered') and (orders_none.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=10088 rows=1109) (actual time=180..251 rows=5410 loops=1)",
+      "                -> Table scan on orders_none  (cost=10088 rows=99841) (actual time=0.622..168 rows=100000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.category  (actual time=68.9..68.9 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=68.9..68.9 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=68.9..68.9 rows=6 loops=1)",
+      "            -> Filter: (orders_single.`status` = 'Delivered')  (cost=3399 rows=3776) (actual time=3.81..53.8 rows=5410 loops=1)",
+      "                -> Index range scan on orders_single using idx_date over ('2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00'), with index condition: ((orders_single.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=3399 rows=7553) (actual time=3.8..48.3 rows=7553 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: orders_compound.category  (actual time=38.8..38.8 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=38.7..38.8 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=38.7..38.7 rows=6 loops=1)",
+      "            -> Filter: ((orders_compound.`status` = 'Delivered') and (orders_compound.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=1962 rows=9496) (actual time=1.66..23.2 rows=5410 loops=1)",
+      "                -> Covering index range scan on orders_compound using idx_q3 over (status = 'Delivered' AND '2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00')  (cost=1962 rows=9496) (actual time=1.65..15.5 rows=5410 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: c.city  (actual time=241..241 rows=8 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=241..241 rows=8 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=241..241 rows=8 loops=1)",
+      "            -> Nested loop inner join  (cost=10127 rows=111) (actual time=158..240 rows=167 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=10088 rows=111) (actual time=158..238 rows=167 loops=1)",
+      "                    -> Table scan on o  (cost=10088 rows=99841) (actual time=0.678..198 rows=100000 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.251 rows=1) (actual time=0.00894..0.00909 rows=1 loops=167)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: c.city  (actual time=23.5..23.5 rows=8 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=23.4..23.4 rows=8 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=23.4..23.4 rows=8 loops=1)",
+      "            -> Nested loop inner join  (cost=527 rows=476) (actual time=15.6..22.9 rows=167 loops=1)",
+      "                -> Filter: ((o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=360 rows=476) (actual time=15.6..22 rows=167 loops=1)",
+      "                    -> Index lookup on o using idx_status (status='Returned')  (cost=360 rows=3081) (actual time=1.91..20.5 rows=3081 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.25 rows=1) (actual time=0.00421..0.00435 rows=1 loops=167)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 100000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: c.city  (actual time=2.97..2.97 rows=8 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=2.9..2.91 rows=8 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=2.89..2.89 rows=8 loops=1)",
+      "            -> Nested loop inner join  (cost=93.2 rows=167) (actual time=0.156..2.19 rows=167 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=34.8 rows=167) (actual time=0.126..1.19 rows=167 loops=1)",
+      "                    -> Covering index range scan on o using idx_q4 over (category = 'Electronics' AND status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00')  (cost=34.8 rows=167) (actual time=0.116..0.762 rows=167 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.251 rows=1) (actual time=0.00497..0.00513 rows=1 loops=167)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "customer_id": {
+                "$eq": 818
+              }
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 8,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "customer_id": 1
+              },
+              "indexName": "idx_customer",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "customer_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "customer_id": [
+                  "[818, 818]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "order_date": true,
+          "status": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "customer_id": 1,
+              "order_date": 1
+            },
+            "indexName": "idx_q1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "customer_id": [],
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {
+              "customer_id": [
+                "[818, 818]"
+              ],
+              "order_date": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "customer_id": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "total_cents": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "status": {
+                    "$eq": "Returned"
+                  }
+                },
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 20,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "LIMIT",
+        "limitAmount": 20,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "customer_id": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "$and": [
+                {
+                  "status": {
+                    "$eq": "Returned"
+                  }
+                },
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {
+                "total_cents": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 20,
+      "totalKeysExamined": 1936,
+      "totalDocsExamined": 1936
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "LIMIT",
+        "limitAmount": 20,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "customer_id": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_compound",
+              "keyPattern": {
+                "status": 1,
+                "total_cents": 1,
+                "order_date": 1
+              },
+              "indexName": "idx_q2",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "total_cents": [],
+                "order_date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {
+                "status": [
+                  "[\"Returned\", \"Returned\"]"
+                ],
+                "total_cents": [
+                  "[MaxKey, MinKey]"
+                ],
+                "order_date": [
+                  "(new Date(1767225600000), new Date(1735689600000)]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 20,
+      "totalKeysExamined": 51,
+      "totalDocsExamined": 20
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "planNodeId": 1,
+          "filter": {
+            "$and": [
+              {
+                "status": {
+                  "$eq": "Delivered"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2025-07-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-04-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 6,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 4,
+        "inputStage": {
+          "stage": "FETCH",
+          "planNodeId": 2,
+          "filter": {
+            "status": {
+              "$eq": "Delivered"
+            }
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "order_date": 1
+            },
+            "indexName": "idx_date",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 7553,
+      "totalDocsExamined": 7553
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "PROJECTION_COVERED",
+          "planNodeId": 2,
+          "transformBy": {
+            "category": true,
+            "total_cents": true,
+            "_id": false
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "status": 1,
+              "order_date": 1,
+              "category": 1,
+              "total_cents": 1
+            },
+            "indexName": "idx_q3",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "order_date": [],
+              "category": [],
+              "total_cents": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Delivered\", \"Delivered\"]"
+              ],
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ],
+              "category": [
+                "[MinKey, MaxKey]"
+              ],
+              "total_cents": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 5410,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "status": {
+                  "$eq": "Returned"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 167,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "status": 1
+            },
+            "indexName": "idx_status",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Returned\", \"Returned\"]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 167,
+      "totalKeysExamined": 3081,
+      "totalDocsExamined": 3081
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 100000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_COVERED",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "keyPattern": {
+            "category": 1,
+            "status": 1,
+            "order_date": 1,
+            "customer_id": 1,
+            "total_cents": 1
+          },
+          "indexName": "idx_q4",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": [],
+            "status": [],
+            "order_date": [],
+            "customer_id": [],
+            "total_cents": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"Electronics\", \"Electronics\"]"
+            ],
+            "status": [
+              "[\"Returned\", \"Returned\"]"
+            ],
+            "order_date": [
+              "[new Date(1735689600000), new Date(1767225600000))"
+            ],
+            "customer_id": [
+              "[MinKey, MaxKey]"
+            ],
+            "total_cents": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 167,
+      "totalKeysExamined": 167,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.order_date DESC  (cost=50411 rows=499061) (actual time=1075..1075 rows=8 loops=1)",
+      "    -> Filter: (orders_none.customer_id = 4297)  (cost=50411 rows=499061) (actual time=29.1..1075 rows=8 loops=1)",
+      "        -> Table scan on orders_none  (cost=50411 rows=499061) (actual time=0.785..911 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.order_date DESC  (cost=2.8 rows=8) (actual time=0.28..0.285 rows=8 loops=1)",
+      "    -> Index lookup on orders_single using idx_customer (customer_id=4297)  (cost=2.8 rows=8) (actual time=0.174..0.195 rows=8 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": [
+      "-> Index lookup on orders_compound using idx_q1 (customer_id=4297) (reverse)  (cost=2.8 rows=8) (actual time=0.0723..0.115 rows=8 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=50411 rows=20) (actual time=1069..1069 rows=20 loops=1)",
+      "    -> Sort: orders_none.total_cents DESC, limit input to 20 row(s) per chunk  (cost=50411 rows=499061) (actual time=1069..1069 rows=20 loops=1)",
+      "        -> Filter: ((orders_none.`status` = 'Returned') and (orders_none.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=50411 rows=499061) (actual time=681..1064 rows=4920 loops=1)",
+      "            -> Table scan on orders_none  (cost=50411 rows=499061) (actual time=0.36..854 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=1.09 rows=9.99) (actual time=0.465..9.76 rows=20 loops=1)",
+      "    -> Filter: ((orders_single.`status` = 'Returned') and (orders_single.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=1.09 rows=9.99) (actual time=0.462..9.74 rows=20 loops=1)",
+      "        -> Index scan on orders_single using idx_total (reverse)  (cost=1.09 rows=358) (actual time=0.409..9.21 rows=978 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": [
+      "-> Limit: 20 row(s)  (cost=1154 rows=20) (actual time=11.4..11.4 rows=20 loops=1)",
+      "    -> Index range scan on orders_compound using idx_q2 over (status = 'Returned') (reverse), with index condition: ((orders_compound.`status` = 'Returned') and (orders_compound.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=1154 rows=27070) (actual time=11.4..11.4 rows=20 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: orders_none.category  (actual time=1292..1292 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=1292..1292 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=1292..1292 rows=6 loops=1)",
+      "            -> Filter: ((orders_none.`status` = 'Delivered') and (orders_none.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_none.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=50411 rows=5544) (actual time=879..1190 rows=27722 loops=1)",
+      "                -> Table scan on orders_none  (cost=50411 rows=499061) (actual time=0.855..797 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: orders_single.category  (actual time=2651..2651 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=2651..2651 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=2651..2651 rows=6 loops=1)",
+      "            -> Filter: ((orders_single.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_single.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=5042 rows=35268) (actual time=1787..2547 rows=27722 loops=1)",
+      "                -> Index lookup on orders_single using idx_status (status='Delivered')  (cost=5042 rows=249721) (actual time=3.8..2411 rows=360515 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: orders_compound.category  (actual time=238..238 rows=6 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=238..238 rows=6 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=238..238 rows=6 loops=1)",
+      "            -> Filter: ((orders_compound.`status` = 'Delivered') and (orders_compound.order_date >= TIMESTAMP'2025-04-01 00:00:00') and (orders_compound.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=11381 rows=55092) (actual time=1.34..139 rows=27722 loops=1)",
+      "                -> Covering index range scan on orders_compound using idx_q3 over (status = 'Delivered' AND '2025-04-01 00:00:00' <= order_date < '2025-07-01 00:00:00')  (cost=11381 rows=55092) (actual time=1.33..90.7 rows=27722 loops=1)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": [
+      "-> Sort: c.city  (actual time=932..932 rows=8 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=932..932 rows=8 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=932..932 rows=8 loops=1)",
+      "            -> Nested loop inner join  (cost=50605 rows=554) (actual time=583..924 rows=842 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=50411 rows=554) (actual time=583..913 rows=842 loops=1)",
+      "                    -> Table scan on o  (cost=50411 rows=499061) (actual time=0.985..762 rows=500000 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.25 rows=1) (actual time=0.0116..0.0117 rows=1 loops=842)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": [
+      "-> Sort: c.city  (actual time=131..131 rows=8 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=131..131 rows=8 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=131..131 rows=8 loops=1)",
+      "            -> Nested loop inner join  (cost=3333 rows=4039) (actual time=81.3..127 rows=842 loops=1)",
+      "                -> Filter: ((o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=1919 rows=4039) (actual time=81.3..121 rows=842 loops=1)",
+      "                    -> Index lookup on o using idx_status (status='Returned')  (cost=1919 rows=27864) (actual time=4.54..112 rows=14855 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.25 rows=1) (actual time=0.00637..0.00651 rows=1 loops=842)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MySQL",
+    "orders": 500000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": [
+      "-> Sort: c.city  (actual time=17.4..17.4 rows=8 loops=1)",
+      "    -> Table scan on <temporary>  (actual time=17.4..17.4 rows=8 loops=1)",
+      "        -> Aggregate using temporary table  (actual time=17.4..17.4 rows=8 loops=1)",
+      "            -> Nested loop inner join  (cost=469 rows=842) (actual time=0.169..13.2 rows=842 loops=1)",
+      "                -> Filter: ((o.`status` = 'Returned') and (o.category = 'Electronics') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=174 rows=842) (actual time=0.149..6.49 rows=842 loops=1)",
+      "                    -> Covering index range scan on o using idx_q4 over (category = 'Electronics' AND status = 'Returned' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00')  (cost=174 rows=842) (actual time=0.144..3.85 rows=842 loops=1)",
+      "                -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.25 rows=1) (actual time=0.00685..0.00701 rows=1 loops=842)"
+    ]
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q1",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "customer_id": {
+                "$eq": 4297
+              }
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 8,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 500000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q1",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "SORT",
+        "sortPattern": {
+          "order_date": -1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "order_date": true,
+            "status": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "customer_id": 1
+              },
+              "indexName": "idx_customer",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "customer_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "customer_id": [
+                  "[4297, 4297]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q1",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "order_date": true,
+          "status": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "customer_id": 1,
+              "order_date": 1
+            },
+            "indexName": "idx_q1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "customer_id": [],
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {
+              "customer_id": [
+                "[4297, 4297]"
+              ],
+              "order_date": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q2",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": true,
+          "customer_id": true,
+          "total_cents": true
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "total_cents": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "status": {
+                    "$eq": "Returned"
+                  }
+                },
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_none",
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 20,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 500000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q2",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "LIMIT",
+        "limitAmount": 20,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "customer_id": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "$and": [
+                {
+                  "status": {
+                    "$eq": "Returned"
+                  }
+                },
+                {
+                  "order_date": {
+                    "$lt": {
+                      "$date": "2026-01-01T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "order_date": {
+                    "$gte": {
+                      "$date": "2025-01-01T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            },
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {
+                "total_cents": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 20,
+      "totalKeysExamined": 978,
+      "totalDocsExamined": 978
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q2",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "LIMIT",
+        "limitAmount": 20,
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": true,
+            "customer_id": true,
+            "total_cents": true
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nss": "query_optimization_benchmark.orders_compound",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "query_optimization_benchmark.orders_compound",
+              "keyPattern": {
+                "status": 1,
+                "total_cents": 1,
+                "order_date": 1
+              },
+              "indexName": "idx_q2",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "status": [],
+                "total_cents": [],
+                "order_date": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "backward",
+              "indexBounds": {
+                "status": [
+                  "[\"Returned\", \"Returned\"]"
+                ],
+                "total_cents": [
+                  "[MaxKey, MinKey]"
+                ],
+                "order_date": [
+                  "(new Date(1767225600000), new Date(1735689600000)]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 20,
+      "totalKeysExamined": 42,
+      "totalDocsExamined": 20
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q3",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "planNodeId": 1,
+          "filter": {
+            "$and": [
+              {
+                "status": {
+                  "$eq": "Delivered"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2025-07-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-04-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 6,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 500000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q3",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 4,
+        "inputStage": {
+          "stage": "FETCH",
+          "planNodeId": 2,
+          "filter": {
+            "status": {
+              "$eq": "Delivered"
+            }
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "order_date": 1
+            },
+            "indexName": "idx_date",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "order_date": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 38375,
+      "totalDocsExamined": 38375
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q3",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "stage": "GROUP",
+        "planNodeId": 3,
+        "inputStage": {
+          "stage": "PROJECTION_COVERED",
+          "planNodeId": 2,
+          "transformBy": {
+            "category": true,
+            "total_cents": true,
+            "_id": false
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "nss": "query_optimization_benchmark.orders_compound",
+            "keyPattern": {
+              "status": 1,
+              "order_date": 1,
+              "category": 1,
+              "total_cents": 1
+            },
+            "indexName": "idx_q3",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "order_date": [],
+              "category": [],
+              "total_cents": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Delivered\", \"Delivered\"]"
+              ],
+              "order_date": [
+                "[new Date(1743465600000), new Date(1751328000000))"
+              ],
+              "category": [
+                "[MinKey, MaxKey]"
+              ],
+              "total_cents": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 1,
+      "nReturned": 6,
+      "totalKeysExamined": 27722,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q4",
+    "strategy": "none",
+    "plan": {
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "status": {
+                  "$eq": "Returned"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_none",
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 842,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 500000
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q4",
+    "strategy": "single",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$and": [
+              {
+                "category": {
+                  "$eq": "Electronics"
+                }
+              },
+              {
+                "order_date": {
+                  "$lt": {
+                    "$date": "2026-01-01T00:00:00Z"
+                  }
+                }
+              },
+              {
+                "order_date": {
+                  "$gte": {
+                    "$date": "2025-01-01T00:00:00Z"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "query_optimization_benchmark.orders_single",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "query_optimization_benchmark.orders_single",
+            "keyPattern": {
+              "status": 1
+            },
+            "indexName": "idx_status",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"Returned\", \"Returned\"]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 842,
+      "totalKeysExamined": 14855,
+      "totalDocsExamined": 14855
+    }
+  },
+  {
+    "experiment": "index strategies",
+    "database": "MongoDB",
+    "orders": 500000,
+    "query": "Q4",
+    "strategy": "compound",
+    "plan": {
+      "winningPlan": {
+        "isCached": true,
+        "stage": "PROJECTION_COVERED",
+        "transformBy": {
+          "customer_id": 1,
+          "total_cents": 1,
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "query_optimization_benchmark.orders_compound",
+          "keyPattern": {
+            "category": 1,
+            "status": 1,
+            "order_date": 1,
+            "customer_id": 1,
+            "total_cents": 1
+          },
+          "indexName": "idx_q4",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": [],
+            "status": [],
+            "order_date": [],
+            "customer_id": [],
+            "total_cents": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"Electronics\", \"Electronics\"]"
+            ],
+            "status": [
+              "[\"Returned\", \"Returned\"]"
+            ],
+            "order_date": [
+              "[new Date(1735689600000), new Date(1767225600000))"
+            ],
+            "customer_id": [
+              "[MinKey, MaxKey]"
+            ],
+            "total_cents": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      },
+      "rejectedPlans": 2,
+      "nReturned": 842,
+      "totalKeysExamined": 842,
+      "totalDocsExamined": 0
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 0.1,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=275 rows=1) (actual time=3.36..3.36 rows=1 loops=1)",
+      "    -> Index range scan on orders_single using idx_total over (total_cents <= 578), with index condition: (orders_single.total_cents <= 578)  (cost=225 rows=500) (actual time=0.366..3.15 rows=500 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 1,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=2758 rows=1) (actual time=30.4..30.4 rows=1 loops=1)",
+      "    -> Index range scan on orders_single using idx_total over (total_cents <= 1026), with index condition: (orders_single.total_cents <= 1026)  (cost=2257 rows=5014) (actual time=2.65..28.5 rows=5014 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 5,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=25858 rows=1) (actual time=151..151 rows=1 loops=1)",
+      "    -> Index range scan on orders_single using idx_total over (total_cents <= 1804), with index condition: (orders_single.total_cents <= 1804)  (cost=21157 rows=47014) (actual time=2.92..141 rows=25043 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 10,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=46767 rows=1) (actual time=285..285 rows=1 loops=1)",
+      "    -> Index range scan on orders_single using idx_total over (total_cents <= 2499), with index condition: (orders_single.total_cents <= 2499)  (cost=38264 rows=85030) (actual time=2.93..267 rows=50007 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 20,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=67687 rows=1) (actual time=669..669 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 3826)  (cost=50449 rows=172380) (actual time=0.359..633 rows=100048 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.351..501 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 30,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=75421 rows=1) (actual time=701..701 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 5282)  (cost=50449 rows=249721) (actual time=0.363..647 rows=150009 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.356..502 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 40,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=75421 rows=1) (actual time=713..713 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 7049)  (cost=50449 rows=249721) (actual time=0.384..643 rows=200012 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.376..492 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 50,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=75421 rows=1) (actual time=744..744 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 9351)  (cost=50449 rows=249721) (actual time=0.357..656 rows=250015 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.349..494 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 60,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=75421 rows=1) (actual time=784..784 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 12702)  (cost=50449 rows=249721) (actual time=0.365..677 rows=300012 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.357..508 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 80,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=75421 rows=1) (actual time=822..822 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 29672)  (cost=50449 rows=249721) (actual time=0.358..679 rows=400001 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.355..507 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MySQL",
+    "orders": 500000,
+    "selectivity_percent": 100,
+    "plan": [
+      "-> Aggregate: count(0), sum(orders_single.quantity)  (cost=75421 rows=1) (actual time=857..857 rows=1 loops=1)",
+      "    -> Filter: (orders_single.total_cents <= 1951360)  (cost=50449 rows=249721) (actual time=0.345..680 rows=500000 loops=1)",
+      "        -> Table scan on orders_single  (cost=50449 rows=499443) (actual time=0.342..508 rows=500000 loops=1)"
+    ]
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 0.1,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 578]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 500,
+      "totalDocsExamined": 500
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 1,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 1026]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 5014,
+      "totalDocsExamined": 5014
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 5,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 1804]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 25043,
+      "totalDocsExamined": 25043
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 10,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 2499]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 50007,
+      "totalDocsExamined": 50007
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 20,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 3826]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 100048,
+      "totalDocsExamined": 100048
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 30,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 5282]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 150009,
+      "totalDocsExamined": 150009
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 40,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 7049]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 200012,
+      "totalDocsExamined": 200012
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 50,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 9351]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 250015,
+      "totalDocsExamined": 250015
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 60,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 12702]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 300012,
+      "totalDocsExamined": 300012
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 80,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 29672]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 400001,
+      "totalDocsExamined": 400001
+    }
+  },
+  {
+    "experiment": "plan choice",
+    "database": "MongoDB",
+    "orders": 500000,
+    "selectivity_percent": 100,
+    "plan": {
+      "winningPlan": {
+        "stage": "PROJECTION_DEFAULT",
+        "planNodeId": 5,
+        "transformBy": {
+          "_id": false
+        },
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "query_optimization_benchmark.orders_single",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "query_optimization_benchmark.orders_single",
+              "keyPattern": {
+                "total_cents": 1
+              },
+              "indexName": "idx_total",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "total_cents": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "total_cents": [
+                  "[-inf, 1951360]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "rejectedPlans": 0,
+      "nReturned": 1,
+      "totalKeysExamined": 500000,
+      "totalDocsExamined": 500000
+    }
+  }
+]

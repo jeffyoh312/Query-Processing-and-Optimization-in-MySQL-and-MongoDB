@@ -1,0 +1,23 @@
+database,orders,selectivity_percent,rows_matched,full_scan_ms,index_ms,optimizer_ms,optimizer_choice,fastest_plan,chose_fastest,slowdown_vs_fastest
+MySQL,500000,0.1,500,497.3031,6.1785,5.7636,index,index,True,1.0
+MySQL,500000,1,5014,513.4705,33.0029,33.2677,index,index,True,1.0
+MySQL,500000,5,25043,514.385,148.7276,153.6825,index,index,True,1.0
+MySQL,500000,10,50007,533.6899,298.2615,295.2381,index,index,True,1.0
+MySQL,500000,20,100048,528.6802,591.8438,537.2662,full scan,full scan,True,1.0
+MySQL,500000,30,150009,535.0393,891.9903,552.6404,full scan,full scan,True,1.0
+MySQL,500000,40,200012,555.2221,1157.632,582.1099,full scan,full scan,True,1.0
+MySQL,500000,50,250015,586.3007,1491.4022,581.7127,full scan,full scan,True,1.0
+MySQL,500000,60,300012,619.2551,1743.6055,618.6742,full scan,full scan,True,1.0
+MySQL,500000,80,400001,620.8381,2374.5901,640.964,full scan,full scan,True,1.0
+MySQL,500000,100,500000,645.0632,2973.6025,618.6911,full scan,full scan,True,1.0
+MongoDB,500000,0.1,500,918.4776,8.7859,8.8979,index,index,True,1.0
+MongoDB,500000,1,5014,920.1158,39.9887,40.4361,index,index,True,1.0
+MongoDB,500000,5,25043,939.066,178.179,186.8507,index,index,True,1.0
+MongoDB,500000,10,50007,971.3352,348.4883,352.6772,index,index,True,1.0
+MongoDB,500000,20,100048,982.4877,692.5497,696.4184,index,index,True,1.0
+MongoDB,500000,30,150009,1047.7787,1036.9064,1034.3342,index,index,True,1.0
+MongoDB,500000,40,200012,1051.6781,1379.6911,1390.5134,index,full scan,False,1.31
+MongoDB,500000,50,250015,1072.8304,1690.8767,1703.1861,index,full scan,False,1.58
+MongoDB,500000,60,300012,1105.0737,2077.6217,2045.0806,index,full scan,False,1.88
+MongoDB,500000,80,400001,1184.411,2722.5832,2732.7607,index,full scan,False,2.3
+MongoDB,500000,100,500000,1204.8009,3422.649,3412.0051,index,full scan,False,2.84

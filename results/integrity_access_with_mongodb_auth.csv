@@ -1,0 +1,17 @@
+database,access_control,check,action,outcome,error_code
+MySQL,enabled,Integrity,Duplicate order ID,Rejected,1062
+MySQL,enabled,Integrity,Missing customer ID,Rejected,1048
+MySQL,enabled,Integrity,Quantity of zero,Rejected,3819
+MySQL,enabled,Integrity,Negative total,Rejected,3819
+MySQL,enabled,Integrity,Text in a number field,Rejected,1366
+MySQL,enabled,Access,Read-only user reads orders,Allowed,
+MySQL,enabled,Access,Read-only user inserts an order,Rejected,1142
+MySQL,enabled,Access,Read-only user deletes orders,Rejected,1142
+MongoDB,enabled,Integrity,Duplicate order ID,Rejected,11000
+MongoDB,enabled,Integrity,Missing customer ID,Rejected,121
+MongoDB,enabled,Integrity,Quantity of zero,Rejected,121
+MongoDB,enabled,Integrity,Negative total,Rejected,121
+MongoDB,enabled,Integrity,Text in a number field,Rejected,121
+MongoDB,enabled,Access,Read-only user reads orders,Allowed,
+MongoDB,enabled,Access,Read-only user inserts an order,Rejected,13
+MongoDB,enabled,Access,Read-only user deletes orders,Rejected,13
