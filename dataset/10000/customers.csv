@@ -1,0 +1,1001 @@
+customer_id,name,email,city,segment
+1,Daniel Lee,customer1@example.com,Petaling Jaya,Member
+2,Jia Wei Wong,customer2@example.com,Petaling Jaya,Regular
+3,Aisyah Ong,customer3@example.com,Kuala Lumpur,Regular
+4,Chloe Raj,customer4@example.com,Melaka,Member
+5,Mei Ling Ong,customer5@example.com,George Town,Regular
+6,Ryan Chan,customer6@example.com,Kuala Lumpur,Regular
+7,Farah Kumar,customer7@example.com,Johor Bahru,Member
+8,Hafiz Wong,customer8@example.com,George Town,Member
+9,Amir Nair,customer9@example.com,Johor Bahru,Member
+10,Jia Wei Kumar,customer10@example.com,George Town,Regular
+11,Zara Wong,customer11@example.com,Kuala Lumpur,Regular
+12,Xin Yi Chan,customer12@example.com,Petaling Jaya,Regular
+13,Siti Raj,customer13@example.com,Kuala Lumpur,Member
+14,Priya Zainal,customer14@example.com,George Town,Member
+15,Nurul Hassan,customer15@example.com,George Town,Member
+16,Farah Lim,customer16@example.com,Johor Bahru,Regular
+17,Xin Yi Hassan,customer17@example.com,Kuala Lumpur,Member
+18,Divya Ong,customer18@example.com,George Town,Regular
+19,Aisyah Ibrahim,customer19@example.com,Kota Kinabalu,Regular
+20,Chloe Ng,customer20@example.com,Petaling Jaya,Regular
+21,Mei Ling Kaur,customer21@example.com,Petaling Jaya,Regular
+22,Kavitha Yap,customer22@example.com,Petaling Jaya,Regular
+23,Jia Wei Kumar,customer23@example.com,Petaling Jaya,Regular
+24,Kavitha Tan,customer24@example.com,Kota Kinabalu,Regular
+25,Yusuf Raj,customer25@example.com,Kuala Lumpur,Regular
+26,Siti Zainal,customer26@example.com,Petaling Jaya,Regular
+27,Amir Chan,customer27@example.com,Ipoh,Regular
+28,Zara Lee,customer28@example.com,Petaling Jaya,Regular
+29,Li Ting Lim,customer29@example.com,Petaling Jaya,Regular
+30,Ryan Cheong,customer30@example.com,Ipoh,Regular
+31,Mei Ling Abdullah,customer31@example.com,Kuching,Regular
+32,Daniel Tan,customer32@example.com,Kuala Lumpur,Member
+33,Hafiz Zainal,customer33@example.com,Kuala Lumpur,Regular
+34,Yusuf Raj,customer34@example.com,Johor Bahru,Regular
+35,Ryan Kaur,customer35@example.com,Johor Bahru,Regular
+36,Yusuf Yap,customer36@example.com,Johor Bahru,Regular
+37,Xin Yi Tan,customer37@example.com,Kuala Lumpur,Regular
+38,Wei Jie Nair,customer38@example.com,Kuala Lumpur,Regular
+39,Zara Zainal,customer39@example.com,Kuala Lumpur,Member
+40,Divya Raj,customer40@example.com,Kuala Lumpur,Regular
+41,Wei Jie Lim,customer41@example.com,Johor Bahru,Regular
+42,Yusuf Kumar,customer42@example.com,Kota Kinabalu,Regular
+43,Aisyah Wong,customer43@example.com,Kuala Lumpur,Member
+44,Divya Ibrahim,customer44@example.com,Johor Bahru,Member
+45,Arjun Ibrahim,customer45@example.com,George Town,Regular
+46,Nurul Wong,customer46@example.com,Petaling Jaya,Regular
+47,Kavitha Lee,customer47@example.com,Johor Bahru,Regular
+48,Amir Lim,customer48@example.com,Petaling Jaya,Regular
+49,Aisyah Kaur,customer49@example.com,Kuala Lumpur,Member
+50,Farah Yap,customer50@example.com,Petaling Jaya,Regular
+51,Wei Jie Hassan,customer51@example.com,Petaling Jaya,Regular
+52,Chloe Nair,customer52@example.com,George Town,Member
+53,Hafiz Ng,customer53@example.com,Petaling Jaya,Regular
+54,Farah Cheong,customer54@example.com,Petaling Jaya,Regular
+55,Farah Ibrahim,customer55@example.com,George Town,Regular
+56,Farah Wong,customer56@example.com,George Town,Member
+57,Jia Wei Kaur,customer57@example.com,Petaling Jaya,Regular
+58,Jia Wei Hassan,customer58@example.com,Kuala Lumpur,Regular
+59,Chloe Ng,customer59@example.com,Kuala Lumpur,Regular
+60,Xin Yi Lee,customer60@example.com,Kuala Lumpur,Regular
+61,Aisyah Yap,customer61@example.com,Kuala Lumpur,Regular
+62,Kavitha Zainal,customer62@example.com,Ipoh,Regular
+63,Siti Rahman,customer63@example.com,Kuching,Member
+64,Wei Jie Chan,customer64@example.com,Kuala Lumpur,Regular
+65,Divya Kaur,customer65@example.com,Kuala Lumpur,Member
+66,Jia Wei Rahman,customer66@example.com,Ipoh,Regular
+67,Arjun Kaur,customer67@example.com,Kuching,Regular
+68,Arjun Cheong,customer68@example.com,Kuala Lumpur,Regular
+69,Ryan Ong,customer69@example.com,Petaling Jaya,Regular
+70,Priya Kaur,customer70@example.com,Johor Bahru,Regular
+71,Mei Ling Ibrahim,customer71@example.com,Kuala Lumpur,Member
+72,Ryan Chan,customer72@example.com,Johor Bahru,Regular
+73,Nurul Kaur,customer73@example.com,Kuala Lumpur,Regular
+74,Hafiz Kaur,customer74@example.com,Kota Kinabalu,Member
+75,Priya Kumar,customer75@example.com,Ipoh,Business
+76,Kavitha Zainal,customer76@example.com,George Town,Regular
+77,Ryan Chan,customer77@example.com,Kota Kinabalu,Regular
+78,Jia Wei Yap,customer78@example.com,Kuala Lumpur,Regular
+79,Yusuf Ng,customer79@example.com,Petaling Jaya,Member
+80,Wei Jie Ong,customer80@example.com,Kota Kinabalu,Regular
+81,Arjun Kumar,customer81@example.com,Johor Bahru,Regular
+82,Nurul Hassan,customer82@example.com,George Town,Member
+83,Kavitha Kaur,customer83@example.com,Petaling Jaya,Regular
+84,Chloe Raj,customer84@example.com,Kuala Lumpur,Regular
+85,Daniel Tan,customer85@example.com,Kuching,Regular
+86,Ryan Lee,customer86@example.com,Kuala Lumpur,Regular
+87,Arjun Ng,customer87@example.com,Petaling Jaya,Regular
+88,Chloe Nair,customer88@example.com,Kuching,Regular
+89,Hafiz Wong,customer89@example.com,Petaling Jaya,Regular
+90,Xin Yi Rahman,customer90@example.com,Petaling Jaya,Regular
+91,Li Ting Lee,customer91@example.com,Kuala Lumpur,Regular
+92,Priya Wong,customer92@example.com,Johor Bahru,Regular
+93,Wei Jie Tan,customer93@example.com,Ipoh,Regular
+94,Daniel Tan,customer94@example.com,Ipoh,Regular
+95,Nurul Lim,customer95@example.com,Melaka,Regular
+96,Nurul Kumar,customer96@example.com,Kuala Lumpur,Regular
+97,Li Ting Ibrahim,customer97@example.com,Kuching,Regular
+98,Priya Ng,customer98@example.com,Kota Kinabalu,Regular
+99,Divya Nair,customer99@example.com,George Town,Regular
+100,Aisyah Ng,customer100@example.com,George Town,Regular
+101,Priya Chan,customer101@example.com,Ipoh,Regular
+102,Ryan Hassan,customer102@example.com,Kuala Lumpur,Regular
+103,Nurul Wong,customer103@example.com,Kuala Lumpur,Regular
+104,Li Ting Ng,customer104@example.com,Petaling Jaya,Regular
+105,Daniel Rahman,customer105@example.com,George Town,Regular
+106,Amir Rahman,customer106@example.com,Kuala Lumpur,Regular
+107,Jia Wei Ng,customer107@example.com,Ipoh,Regular
+108,Aisyah Chan,customer108@example.com,Kota Kinabalu,Regular
+109,Daniel Abdullah,customer109@example.com,Petaling Jaya,Regular
+110,Amir Lee,customer110@example.com,Kuala Lumpur,Regular
+111,Hafiz Kumar,customer111@example.com,Kuala Lumpur,Regular
+112,Aisyah Yap,customer112@example.com,Johor Bahru,Member
+113,Priya Cheong,customer113@example.com,Petaling Jaya,Member
+114,Jia Wei Nair,customer114@example.com,Kuala Lumpur,Regular
+115,Yusuf Nair,customer115@example.com,Ipoh,Regular
+116,Kavitha Ibrahim,customer116@example.com,Petaling Jaya,Regular
+117,Nurul Yap,customer117@example.com,Kuala Lumpur,Regular
+118,Arjun Hassan,customer118@example.com,Petaling Jaya,Member
+119,Amir Lim,customer119@example.com,Melaka,Regular
+120,Zara Yap,customer120@example.com,Ipoh,Regular
+121,Wei Jie Kumar,customer121@example.com,Kuala Lumpur,Member
+122,Nurul Raj,customer122@example.com,George Town,Regular
+123,Farah Nair,customer123@example.com,George Town,Regular
+124,Hafiz Abdullah,customer124@example.com,Johor Bahru,Regular
+125,Zara Cheong,customer125@example.com,Johor Bahru,Regular
+126,Nurul Kumar,customer126@example.com,Kuala Lumpur,Regular
+127,Daniel Kaur,customer127@example.com,Kuching,Regular
+128,Kavitha Kumar,customer128@example.com,Kuala Lumpur,Member
+129,Ryan Lim,customer129@example.com,Johor Bahru,Regular
+130,Chloe Ibrahim,customer130@example.com,Petaling Jaya,Regular
+131,Zara Raj,customer131@example.com,Kuching,Regular
+132,Kavitha Kumar,customer132@example.com,Petaling Jaya,Regular
+133,Zara Lim,customer133@example.com,Johor Bahru,Regular
+134,Mei Ling Ibrahim,customer134@example.com,Petaling Jaya,Regular
+135,Divya Abdullah,customer135@example.com,Ipoh,Regular
+136,Xin Yi Ong,customer136@example.com,Kuala Lumpur,Regular
+137,Daniel Kaur,customer137@example.com,Johor Bahru,Regular
+138,Chloe Lim,customer138@example.com,Ipoh,Regular
+139,Hafiz Wong,customer139@example.com,Kuala Lumpur,Regular
+140,Li Ting Tan,customer140@example.com,George Town,Business
+141,Mei Ling Zainal,customer141@example.com,Johor Bahru,Regular
+142,Wei Jie Chan,customer142@example.com,Kuala Lumpur,Regular
+143,Zara Zainal,customer143@example.com,Kuching,Regular
+144,Amir Abdullah,customer144@example.com,Kuala Lumpur,Member
+145,Nurul Cheong,customer145@example.com,George Town,Regular
+146,Priya Kaur,customer146@example.com,Johor Bahru,Regular
+147,Kavitha Ng,customer147@example.com,Kuala Lumpur,Regular
+148,Arjun Ibrahim,customer148@example.com,Kuala Lumpur,Member
+149,Wei Jie Lim,customer149@example.com,George Town,Regular
+150,Farah Cheong,customer150@example.com,George Town,Member
+151,Wei Jie Hassan,customer151@example.com,Ipoh,Regular
+152,Wei Jie Raj,customer152@example.com,Johor Bahru,Member
+153,Siti Ng,customer153@example.com,Johor Bahru,Regular
+154,Kavitha Raj,customer154@example.com,George Town,Business
+155,Ryan Cheong,customer155@example.com,Ipoh,Regular
+156,Nurul Nair,customer156@example.com,Kuala Lumpur,Business
+157,Priya Lim,customer157@example.com,Petaling Jaya,Regular
+158,Wei Jie Tan,customer158@example.com,Kuala Lumpur,Regular
+159,Daniel Hassan,customer159@example.com,Kuching,Regular
+160,Priya Kaur,customer160@example.com,Kuala Lumpur,Regular
+161,Priya Cheong,customer161@example.com,Johor Bahru,Member
+162,Siti Nair,customer162@example.com,George Town,Regular
+163,Li Ting Wong,customer163@example.com,Kuching,Regular
+164,Farah Hassan,customer164@example.com,Johor Bahru,Member
+165,Aisyah Abdullah,customer165@example.com,Melaka,Regular
+166,Divya Raj,customer166@example.com,Kuching,Regular
+167,Kavitha Zainal,customer167@example.com,Ipoh,Member
+168,Aisyah Ong,customer168@example.com,Petaling Jaya,Regular
+169,Daniel Ibrahim,customer169@example.com,Johor Bahru,Member
+170,Kavitha Kaur,customer170@example.com,Johor Bahru,Regular
+171,Priya Chan,customer171@example.com,Petaling Jaya,Regular
+172,Chloe Tan,customer172@example.com,Ipoh,Regular
+173,Farah Lim,customer173@example.com,George Town,Business
+174,Kavitha Cheong,customer174@example.com,Kuala Lumpur,Member
+175,Mei Ling Kaur,customer175@example.com,Kuching,Regular
+176,Zara Wong,customer176@example.com,Kuala Lumpur,Member
+177,Arjun Hassan,customer177@example.com,Kuala Lumpur,Regular
+178,Priya Rahman,customer178@example.com,Johor Bahru,Business
+179,Jia Wei Chan,customer179@example.com,Melaka,Regular
+180,Li Ting Ibrahim,customer180@example.com,George Town,Regular
+181,Kavitha Kumar,customer181@example.com,Melaka,Regular
+182,Ryan Ibrahim,customer182@example.com,Kuala Lumpur,Regular
+183,Farah Lee,customer183@example.com,Johor Bahru,Business
+184,Farah Lim,customer184@example.com,Kuala Lumpur,Regular
+185,Amir Kumar,customer185@example.com,Kota Kinabalu,Regular
+186,Divya Zainal,customer186@example.com,Kuala Lumpur,Regular
+187,Zara Kaur,customer187@example.com,Ipoh,Regular
+188,Xin Yi Tan,customer188@example.com,Kuala Lumpur,Regular
+189,Nurul Ibrahim,customer189@example.com,Melaka,Regular
+190,Mei Ling Zainal,customer190@example.com,Kuching,Member
+191,Siti Wong,customer191@example.com,Kota Kinabalu,Regular
+192,Aisyah Raj,customer192@example.com,Johor Bahru,Regular
+193,Ryan Nair,customer193@example.com,Petaling Jaya,Regular
+194,Siti Ng,customer194@example.com,Ipoh,Regular
+195,Aisyah Lim,customer195@example.com,Johor Bahru,Regular
+196,Nurul Raj,customer196@example.com,Melaka,Regular
+197,Amir Raj,customer197@example.com,George Town,Regular
+198,Kavitha Ng,customer198@example.com,Kuala Lumpur,Regular
+199,Amir Ibrahim,customer199@example.com,George Town,Regular
+200,Xin Yi Rahman,customer200@example.com,Kuala Lumpur,Member
+201,Amir Cheong,customer201@example.com,Kuching,Regular
+202,Daniel Hassan,customer202@example.com,George Town,Regular
+203,Hafiz Lim,customer203@example.com,Johor Bahru,Regular
+204,Amir Hassan,customer204@example.com,Ipoh,Member
+205,Hafiz Abdullah,customer205@example.com,Kuala Lumpur,Regular
+206,Wei Jie Wong,customer206@example.com,Melaka,Regular
+207,Amir Abdullah,customer207@example.com,George Town,Member
+208,Wei Jie Tan,customer208@example.com,Ipoh,Regular
+209,Farah Raj,customer209@example.com,Petaling Jaya,Regular
+210,Nurul Kumar,customer210@example.com,George Town,Regular
+211,Daniel Ng,customer211@example.com,Kuching,Regular
+212,Daniel Cheong,customer212@example.com,Petaling Jaya,Regular
+213,Chloe Lim,customer213@example.com,Petaling Jaya,Regular
+214,Daniel Ng,customer214@example.com,George Town,Business
+215,Siti Rahman,customer215@example.com,Petaling Jaya,Regular
+216,Li Ting Rahman,customer216@example.com,Petaling Jaya,Regular
+217,Arjun Tan,customer217@example.com,Petaling Jaya,Member
+218,Arjun Lee,customer218@example.com,Kuala Lumpur,Member
+219,Nurul Wong,customer219@example.com,Ipoh,Member
+220,Ryan Cheong,customer220@example.com,George Town,Regular
+221,Siti Cheong,customer221@example.com,Melaka,Regular
+222,Yusuf Ibrahim,customer222@example.com,Melaka,Regular
+223,Ryan Rahman,customer223@example.com,Ipoh,Regular
+224,Daniel Raj,customer224@example.com,Petaling Jaya,Regular
+225,Priya Hassan,customer225@example.com,Kota Kinabalu,Regular
+226,Arjun Hassan,customer226@example.com,Petaling Jaya,Business
+227,Zara Hassan,customer227@example.com,Kuala Lumpur,Regular
+228,Chloe Lee,customer228@example.com,Kuching,Regular
+229,Divya Raj,customer229@example.com,Kuala Lumpur,Regular
+230,Nurul Lim,customer230@example.com,George Town,Regular
+231,Zara Ng,customer231@example.com,Petaling Jaya,Regular
+232,Farah Yap,customer232@example.com,Ipoh,Member
+233,Nurul Ibrahim,customer233@example.com,George Town,Regular
+234,Wei Jie Cheong,customer234@example.com,Kuala Lumpur,Regular
+235,Farah Lim,customer235@example.com,Ipoh,Regular
+236,Hafiz Cheong,customer236@example.com,George Town,Regular
+237,Nurul Ibrahim,customer237@example.com,George Town,Regular
+238,Daniel Yap,customer238@example.com,George Town,Regular
+239,Hafiz Ong,customer239@example.com,Johor Bahru,Regular
+240,Siti Tan,customer240@example.com,Ipoh,Regular
+241,Yusuf Yap,customer241@example.com,Ipoh,Regular
+242,Mei Ling Ng,customer242@example.com,George Town,Regular
+243,Siti Nair,customer243@example.com,Kuala Lumpur,Member
+244,Chloe Tan,customer244@example.com,Johor Bahru,Regular
+245,Chloe Kumar,customer245@example.com,Kuala Lumpur,Regular
+246,Divya Chan,customer246@example.com,Johor Bahru,Member
+247,Hafiz Ibrahim,customer247@example.com,Petaling Jaya,Regular
+248,Zara Nair,customer248@example.com,Johor Bahru,Member
+249,Farah Ng,customer249@example.com,Petaling Jaya,Member
+250,Aisyah Yap,customer250@example.com,Petaling Jaya,Member
+251,Xin Yi Kaur,customer251@example.com,Kota Kinabalu,Regular
+252,Priya Raj,customer252@example.com,Kuala Lumpur,Regular
+253,Farah Kumar,customer253@example.com,George Town,Member
+254,Hafiz Kaur,customer254@example.com,Kuala Lumpur,Regular
+255,Ryan Wong,customer255@example.com,Kuching,Member
+256,Mei Ling Kumar,customer256@example.com,George Town,Member
+257,Aisyah Ong,customer257@example.com,George Town,Regular
+258,Daniel Raj,customer258@example.com,Johor Bahru,Member
+259,Aisyah Cheong,customer259@example.com,Kuala Lumpur,Regular
+260,Zara Wong,customer260@example.com,George Town,Regular
+261,Priya Wong,customer261@example.com,Petaling Jaya,Member
+262,Chloe Nair,customer262@example.com,Kuala Lumpur,Regular
+263,Ryan Raj,customer263@example.com,George Town,Regular
+264,Priya Lim,customer264@example.com,Ipoh,Member
+265,Hafiz Kumar,customer265@example.com,Kuala Lumpur,Regular
+266,Yusuf Ong,customer266@example.com,Kuala Lumpur,Regular
+267,Jia Wei Yap,customer267@example.com,Ipoh,Regular
+268,Xin Yi Lim,customer268@example.com,Ipoh,Member
+269,Wei Jie Ibrahim,customer269@example.com,Kuching,Regular
+270,Li Ting Kaur,customer270@example.com,Petaling Jaya,Regular
+271,Farah Abdullah,customer271@example.com,Kuala Lumpur,Regular
+272,Kavitha Nair,customer272@example.com,Petaling Jaya,Regular
+273,Jia Wei Zainal,customer273@example.com,Johor Bahru,Regular
+274,Kavitha Nair,customer274@example.com,Kuala Lumpur,Regular
+275,Xin Yi Abdullah,customer275@example.com,George Town,Member
+276,Kavitha Ibrahim,customer276@example.com,George Town,Regular
+277,Hafiz Zainal,customer277@example.com,George Town,Regular
+278,Zara Kaur,customer278@example.com,Kuching,Regular
+279,Divya Nair,customer279@example.com,Johor Bahru,Regular
+280,Xin Yi Kumar,customer280@example.com,Johor Bahru,Regular
+281,Wei Jie Tan,customer281@example.com,Kuala Lumpur,Member
+282,Hafiz Lee,customer282@example.com,Petaling Jaya,Regular
+283,Zara Kumar,customer283@example.com,Petaling Jaya,Business
+284,Hafiz Cheong,customer284@example.com,Kuala Lumpur,Business
+285,Ryan Hassan,customer285@example.com,Johor Bahru,Regular
+286,Divya Cheong,customer286@example.com,Kuala Lumpur,Regular
+287,Ryan Wong,customer287@example.com,Johor Bahru,Regular
+288,Amir Ng,customer288@example.com,Kuala Lumpur,Regular
+289,Wei Jie Cheong,customer289@example.com,Ipoh,Regular
+290,Farah Ong,customer290@example.com,Petaling Jaya,Regular
+291,Aisyah Zainal,customer291@example.com,George Town,Member
+292,Nurul Ibrahim,customer292@example.com,Ipoh,Member
+293,Farah Zainal,customer293@example.com,Kuala Lumpur,Member
+294,Farah Tan,customer294@example.com,George Town,Regular
+295,Ryan Kumar,customer295@example.com,George Town,Regular
+296,Mei Ling Ng,customer296@example.com,George Town,Regular
+297,Amir Wong,customer297@example.com,Kuching,Regular
+298,Aisyah Ong,customer298@example.com,George Town,Regular
+299,Jia Wei Ng,customer299@example.com,Johor Bahru,Member
+300,Divya Lee,customer300@example.com,Kota Kinabalu,Regular
+301,Chloe Ng,customer301@example.com,Johor Bahru,Regular
+302,Xin Yi Chan,customer302@example.com,Kuching,Regular
+303,Kavitha Abdullah,customer303@example.com,Petaling Jaya,Member
+304,Mei Ling Chan,customer304@example.com,Petaling Jaya,Regular
+305,Zara Hassan,customer305@example.com,Petaling Jaya,Regular
+306,Li Ting Yap,customer306@example.com,Kuching,Member
+307,Wei Jie Abdullah,customer307@example.com,Kuala Lumpur,Regular
+308,Wei Jie Chan,customer308@example.com,Kuala Lumpur,Member
+309,Li Ting Yap,customer309@example.com,Petaling Jaya,Regular
+310,Daniel Chan,customer310@example.com,Ipoh,Member
+311,Li Ting Abdullah,customer311@example.com,Petaling Jaya,Regular
+312,Siti Nair,customer312@example.com,Johor Bahru,Regular
+313,Li Ting Lee,customer313@example.com,Kuala Lumpur,Regular
+314,Daniel Ibrahim,customer314@example.com,Johor Bahru,Member
+315,Farah Rahman,customer315@example.com,Johor Bahru,Regular
+316,Xin Yi Zainal,customer316@example.com,George Town,Regular
+317,Zara Raj,customer317@example.com,George Town,Regular
+318,Yusuf Wong,customer318@example.com,Kuala Lumpur,Regular
+319,Nurul Hassan,customer319@example.com,Kuching,Member
+320,Daniel Abdullah,customer320@example.com,Petaling Jaya,Regular
+321,Mei Ling Zainal,customer321@example.com,Kuching,Regular
+322,Priya Ng,customer322@example.com,Ipoh,Regular
+323,Daniel Cheong,customer323@example.com,Petaling Jaya,Business
+324,Farah Raj,customer324@example.com,Petaling Jaya,Regular
+325,Hafiz Raj,customer325@example.com,Kota Kinabalu,Regular
+326,Priya Kumar,customer326@example.com,George Town,Regular
+327,Farah Lee,customer327@example.com,Ipoh,Regular
+328,Amir Nair,customer328@example.com,Johor Bahru,Regular
+329,Farah Ibrahim,customer329@example.com,George Town,Regular
+330,Yusuf Tan,customer330@example.com,Kuala Lumpur,Regular
+331,Li Ting Abdullah,customer331@example.com,Johor Bahru,Regular
+332,Priya Yap,customer332@example.com,Petaling Jaya,Regular
+333,Kavitha Ong,customer333@example.com,Ipoh,Regular
+334,Chloe Ibrahim,customer334@example.com,Petaling Jaya,Regular
+335,Arjun Hassan,customer335@example.com,Melaka,Regular
+336,Kavitha Ibrahim,customer336@example.com,Kuala Lumpur,Regular
+337,Mei Ling Tan,customer337@example.com,Johor Bahru,Member
+338,Arjun Nair,customer338@example.com,Ipoh,Regular
+339,Xin Yi Rahman,customer339@example.com,Johor Bahru,Member
+340,Aisyah Ibrahim,customer340@example.com,Kota Kinabalu,Regular
+341,Nurul Hassan,customer341@example.com,Johor Bahru,Regular
+342,Jia Wei Hassan,customer342@example.com,Kuching,Regular
+343,Amir Raj,customer343@example.com,Kuala Lumpur,Regular
+344,Siti Lim,customer344@example.com,Kuala Lumpur,Member
+345,Aisyah Raj,customer345@example.com,George Town,Regular
+346,Priya Hassan,customer346@example.com,Ipoh,Regular
+347,Zara Lim,customer347@example.com,Ipoh,Regular
+348,Wei Jie Yap,customer348@example.com,Kuala Lumpur,Member
+349,Hafiz Raj,customer349@example.com,Kota Kinabalu,Member
+350,Li Ting Rahman,customer350@example.com,Kuala Lumpur,Member
+351,Aisyah Abdullah,customer351@example.com,Kuching,Regular
+352,Zara Ong,customer352@example.com,Kuala Lumpur,Regular
+353,Xin Yi Nair,customer353@example.com,Kuala Lumpur,Regular
+354,Mei Ling Lim,customer354@example.com,Petaling Jaya,Regular
+355,Xin Yi Rahman,customer355@example.com,George Town,Business
+356,Daniel Nair,customer356@example.com,Kuala Lumpur,Regular
+357,Jia Wei Kumar,customer357@example.com,Kuching,Regular
+358,Priya Nair,customer358@example.com,Petaling Jaya,Regular
+359,Amir Nair,customer359@example.com,Ipoh,Member
+360,Farah Wong,customer360@example.com,Petaling Jaya,Regular
+361,Jia Wei Lim,customer361@example.com,Kuala Lumpur,Regular
+362,Daniel Zainal,customer362@example.com,Johor Bahru,Regular
+363,Yusuf Cheong,customer363@example.com,Johor Bahru,Member
+364,Mei Ling Cheong,customer364@example.com,Melaka,Member
+365,Aisyah Nair,customer365@example.com,George Town,Business
+366,Chloe Zainal,customer366@example.com,Kuala Lumpur,Regular
+367,Aisyah Kumar,customer367@example.com,Kota Kinabalu,Regular
+368,Ryan Yap,customer368@example.com,Kota Kinabalu,Regular
+369,Hafiz Abdullah,customer369@example.com,Kuala Lumpur,Regular
+370,Nurul Raj,customer370@example.com,Petaling Jaya,Member
+371,Kavitha Hassan,customer371@example.com,Kuching,Regular
+372,Wei Jie Ong,customer372@example.com,Petaling Jaya,Regular
+373,Arjun Ng,customer373@example.com,Kota Kinabalu,Member
+374,Priya Nair,customer374@example.com,George Town,Regular
+375,Farah Ong,customer375@example.com,Kuala Lumpur,Regular
+376,Wei Jie Rahman,customer376@example.com,Kuala Lumpur,Regular
+377,Siti Lee,customer377@example.com,George Town,Regular
+378,Hafiz Ibrahim,customer378@example.com,Kuching,Regular
+379,Farah Nair,customer379@example.com,Johor Bahru,Regular
+380,Priya Ng,customer380@example.com,Kuala Lumpur,Member
+381,Farah Hassan,customer381@example.com,George Town,Business
+382,Farah Chan,customer382@example.com,Melaka,Regular
+383,Farah Ibrahim,customer383@example.com,Kuching,Regular
+384,Chloe Hassan,customer384@example.com,George Town,Regular
+385,Aisyah Ong,customer385@example.com,Petaling Jaya,Member
+386,Siti Nair,customer386@example.com,Kuala Lumpur,Regular
+387,Kavitha Ong,customer387@example.com,George Town,Regular
+388,Aisyah Hassan,customer388@example.com,Melaka,Regular
+389,Daniel Nair,customer389@example.com,Ipoh,Regular
+390,Wei Jie Wong,customer390@example.com,Johor Bahru,Business
+391,Priya Lee,customer391@example.com,Kota Kinabalu,Regular
+392,Xin Yi Nair,customer392@example.com,Melaka,Regular
+393,Divya Ng,customer393@example.com,Johor Bahru,Regular
+394,Aisyah Zainal,customer394@example.com,Ipoh,Regular
+395,Arjun Ibrahim,customer395@example.com,Kuching,Member
+396,Arjun Wong,customer396@example.com,George Town,Regular
+397,Zara Raj,customer397@example.com,Petaling Jaya,Regular
+398,Priya Kaur,customer398@example.com,Ipoh,Regular
+399,Amir Chan,customer399@example.com,Kuala Lumpur,Regular
+400,Chloe Rahman,customer400@example.com,Melaka,Regular
+401,Daniel Lee,customer401@example.com,Kuala Lumpur,Regular
+402,Yusuf Zainal,customer402@example.com,Kuala Lumpur,Regular
+403,Mei Ling Kaur,customer403@example.com,George Town,Regular
+404,Kavitha Cheong,customer404@example.com,Kota Kinabalu,Regular
+405,Ryan Ibrahim,customer405@example.com,Kuala Lumpur,Member
+406,Xin Yi Kaur,customer406@example.com,Kuala Lumpur,Member
+407,Siti Chan,customer407@example.com,Johor Bahru,Business
+408,Priya Kumar,customer408@example.com,George Town,Member
+409,Farah Kaur,customer409@example.com,Kuala Lumpur,Business
+410,Li Ting Lee,customer410@example.com,Petaling Jaya,Regular
+411,Priya Wong,customer411@example.com,Kuala Lumpur,Regular
+412,Chloe Yap,customer412@example.com,Johor Bahru,Regular
+413,Mei Ling Lim,customer413@example.com,Kuala Lumpur,Regular
+414,Ryan Ibrahim,customer414@example.com,Kuala Lumpur,Member
+415,Farah Chan,customer415@example.com,Kuala Lumpur,Regular
+416,Wei Jie Ibrahim,customer416@example.com,Johor Bahru,Regular
+417,Mei Ling Ong,customer417@example.com,Johor Bahru,Member
+418,Jia Wei Kaur,customer418@example.com,Johor Bahru,Regular
+419,Kavitha Raj,customer419@example.com,Kuala Lumpur,Regular
+420,Farah Ong,customer420@example.com,Kuala Lumpur,Regular
+421,Divya Rahman,customer421@example.com,Johor Bahru,Regular
+422,Xin Yi Kumar,customer422@example.com,Kuala Lumpur,Business
+423,Zara Ibrahim,customer423@example.com,Petaling Jaya,Member
+424,Wei Jie Nair,customer424@example.com,George Town,Member
+425,Jia Wei Ibrahim,customer425@example.com,Kuala Lumpur,Regular
+426,Amir Rahman,customer426@example.com,Kuala Lumpur,Member
+427,Kavitha Ong,customer427@example.com,Melaka,Regular
+428,Farah Kaur,customer428@example.com,Kuala Lumpur,Member
+429,Zara Yap,customer429@example.com,Petaling Jaya,Member
+430,Aisyah Kaur,customer430@example.com,Johor Bahru,Regular
+431,Jia Wei Ng,customer431@example.com,Johor Bahru,Regular
+432,Farah Wong,customer432@example.com,Ipoh,Regular
+433,Zara Zainal,customer433@example.com,Kuala Lumpur,Member
+434,Arjun Abdullah,customer434@example.com,Ipoh,Regular
+435,Yusuf Lee,customer435@example.com,Petaling Jaya,Member
+436,Aisyah Lim,customer436@example.com,Kuching,Regular
+437,Ryan Chan,customer437@example.com,Petaling Jaya,Member
+438,Wei Jie Raj,customer438@example.com,George Town,Regular
+439,Wei Jie Ong,customer439@example.com,Johor Bahru,Regular
+440,Nurul Chan,customer440@example.com,Petaling Jaya,Regular
+441,Kavitha Yap,customer441@example.com,Petaling Jaya,Regular
+442,Arjun Raj,customer442@example.com,Kuching,Regular
+443,Wei Jie Kaur,customer443@example.com,Kuala Lumpur,Regular
+444,Yusuf Raj,customer444@example.com,Johor Bahru,Regular
+445,Daniel Rahman,customer445@example.com,Johor Bahru,Regular
+446,Priya Lim,customer446@example.com,Kuala Lumpur,Regular
+447,Daniel Wong,customer447@example.com,Kuala Lumpur,Regular
+448,Chloe Raj,customer448@example.com,Petaling Jaya,Regular
+449,Aisyah Wong,customer449@example.com,Kuala Lumpur,Regular
+450,Farah Abdullah,customer450@example.com,Petaling Jaya,Regular
+451,Daniel Lee,customer451@example.com,Kuching,Member
+452,Li Ting Abdullah,customer452@example.com,Kuala Lumpur,Member
+453,Divya Wong,customer453@example.com,Petaling Jaya,Regular
+454,Jia Wei Cheong,customer454@example.com,Kuala Lumpur,Regular
+455,Siti Lee,customer455@example.com,Petaling Jaya,Regular
+456,Xin Yi Ng,customer456@example.com,Petaling Jaya,Member
+457,Siti Lim,customer457@example.com,Kota Kinabalu,Regular
+458,Hafiz Wong,customer458@example.com,Petaling Jaya,Regular
+459,Divya Abdullah,customer459@example.com,Johor Bahru,Regular
+460,Farah Wong,customer460@example.com,Kuala Lumpur,Member
+461,Priya Tan,customer461@example.com,George Town,Regular
+462,Zara Ng,customer462@example.com,Kuala Lumpur,Regular
+463,Wei Jie Tan,customer463@example.com,Kuching,Regular
+464,Farah Rahman,customer464@example.com,Johor Bahru,Regular
+465,Divya Cheong,customer465@example.com,Ipoh,Regular
+466,Wei Jie Nair,customer466@example.com,Kuala Lumpur,Regular
+467,Wei Jie Hassan,customer467@example.com,Petaling Jaya,Regular
+468,Daniel Hassan,customer468@example.com,Kuching,Regular
+469,Nurul Ong,customer469@example.com,Kuala Lumpur,Regular
+470,Arjun Cheong,customer470@example.com,Johor Bahru,Regular
+471,Divya Raj,customer471@example.com,Johor Bahru,Regular
+472,Zara Kumar,customer472@example.com,Kota Kinabalu,Regular
+473,Aisyah Ong,customer473@example.com,Petaling Jaya,Regular
+474,Hafiz Nair,customer474@example.com,Johor Bahru,Regular
+475,Priya Raj,customer475@example.com,Kota Kinabalu,Regular
+476,Daniel Chan,customer476@example.com,Kota Kinabalu,Business
+477,Yusuf Kaur,customer477@example.com,Kuala Lumpur,Regular
+478,Yusuf Tan,customer478@example.com,George Town,Member
+479,Li Ting Yap,customer479@example.com,Ipoh,Member
+480,Daniel Zainal,customer480@example.com,Kuala Lumpur,Business
+481,Kavitha Kaur,customer481@example.com,Johor Bahru,Member
+482,Nurul Lim,customer482@example.com,George Town,Regular
+483,Hafiz Lee,customer483@example.com,Petaling Jaya,Regular
+484,Yusuf Wong,customer484@example.com,Kuching,Regular
+485,Yusuf Raj,customer485@example.com,Kuching,Regular
+486,Siti Hassan,customer486@example.com,Kuala Lumpur,Regular
+487,Divya Ong,customer487@example.com,Melaka,Member
+488,Kavitha Kaur,customer488@example.com,Johor Bahru,Regular
+489,Yusuf Kumar,customer489@example.com,Kuala Lumpur,Regular
+490,Daniel Kaur,customer490@example.com,Ipoh,Member
+491,Ryan Raj,customer491@example.com,Petaling Jaya,Regular
+492,Siti Ong,customer492@example.com,Melaka,Regular
+493,Siti Ibrahim,customer493@example.com,George Town,Business
+494,Xin Yi Lim,customer494@example.com,Kuala Lumpur,Regular
+495,Yusuf Chan,customer495@example.com,Petaling Jaya,Regular
+496,Li Ting Kaur,customer496@example.com,Ipoh,Regular
+497,Hafiz Chan,customer497@example.com,Ipoh,Regular
+498,Arjun Cheong,customer498@example.com,Petaling Jaya,Member
+499,Jia Wei Hassan,customer499@example.com,Melaka,Regular
+500,Priya Wong,customer500@example.com,George Town,Member
+501,Amir Chan,customer501@example.com,Kota Kinabalu,Business
+502,Priya Ong,customer502@example.com,Johor Bahru,Regular
+503,Jia Wei Ong,customer503@example.com,Johor Bahru,Regular
+504,Daniel Tan,customer504@example.com,Johor Bahru,Member
+505,Yusuf Cheong,customer505@example.com,Ipoh,Member
+506,Ryan Tan,customer506@example.com,Johor Bahru,Member
+507,Ryan Hassan,customer507@example.com,Petaling Jaya,Regular
+508,Farah Kaur,customer508@example.com,George Town,Regular
+509,Farah Lim,customer509@example.com,Petaling Jaya,Regular
+510,Yusuf Hassan,customer510@example.com,George Town,Regular
+511,Daniel Nair,customer511@example.com,Kuala Lumpur,Regular
+512,Amir Kumar,customer512@example.com,Ipoh,Member
+513,Siti Cheong,customer513@example.com,Petaling Jaya,Regular
+514,Siti Zainal,customer514@example.com,Johor Bahru,Member
+515,Priya Nair,customer515@example.com,Petaling Jaya,Regular
+516,Priya Kumar,customer516@example.com,Ipoh,Regular
+517,Xin Yi Rahman,customer517@example.com,Ipoh,Regular
+518,Ryan Cheong,customer518@example.com,Kuala Lumpur,Regular
+519,Siti Tan,customer519@example.com,Ipoh,Regular
+520,Priya Kaur,customer520@example.com,Kuala Lumpur,Member
+521,Mei Ling Yap,customer521@example.com,George Town,Regular
+522,Kavitha Kumar,customer522@example.com,Ipoh,Member
+523,Jia Wei Raj,customer523@example.com,Kuala Lumpur,Member
+524,Hafiz Nair,customer524@example.com,Kuching,Business
+525,Siti Rahman,customer525@example.com,Ipoh,Regular
+526,Farah Ong,customer526@example.com,George Town,Regular
+527,Nurul Nair,customer527@example.com,Johor Bahru,Member
+528,Chloe Wong,customer528@example.com,Kuching,Member
+529,Xin Yi Ng,customer529@example.com,Johor Bahru,Regular
+530,Arjun Cheong,customer530@example.com,Kuala Lumpur,Member
+531,Yusuf Chan,customer531@example.com,Kuala Lumpur,Regular
+532,Xin Yi Abdullah,customer532@example.com,Kuala Lumpur,Regular
+533,Li Ting Rahman,customer533@example.com,Johor Bahru,Member
+534,Zara Ibrahim,customer534@example.com,Kuching,Regular
+535,Mei Ling Kaur,customer535@example.com,Johor Bahru,Regular
+536,Yusuf Nair,customer536@example.com,Kuala Lumpur,Regular
+537,Arjun Yap,customer537@example.com,Kuching,Regular
+538,Nurul Lee,customer538@example.com,Kuala Lumpur,Regular
+539,Nurul Abdullah,customer539@example.com,Ipoh,Regular
+540,Yusuf Tan,customer540@example.com,Kuala Lumpur,Regular
+541,Wei Jie Kaur,customer541@example.com,Petaling Jaya,Regular
+542,Yusuf Nair,customer542@example.com,Kuala Lumpur,Member
+543,Aisyah Lim,customer543@example.com,Ipoh,Regular
+544,Priya Ibrahim,customer544@example.com,Kuala Lumpur,Regular
+545,Yusuf Zainal,customer545@example.com,Kuala Lumpur,Member
+546,Li Ting Chan,customer546@example.com,Kuala Lumpur,Regular
+547,Farah Tan,customer547@example.com,Kota Kinabalu,Regular
+548,Wei Jie Ong,customer548@example.com,Johor Bahru,Regular
+549,Arjun Cheong,customer549@example.com,Melaka,Regular
+550,Aisyah Tan,customer550@example.com,Ipoh,Regular
+551,Xin Yi Abdullah,customer551@example.com,Johor Bahru,Regular
+552,Yusuf Rahman,customer552@example.com,Johor Bahru,Regular
+553,Jia Wei Rahman,customer553@example.com,George Town,Member
+554,Li Ting Lim,customer554@example.com,George Town,Regular
+555,Priya Tan,customer555@example.com,Kuala Lumpur,Regular
+556,Arjun Rahman,customer556@example.com,George Town,Regular
+557,Aisyah Ibrahim,customer557@example.com,Melaka,Member
+558,Kavitha Cheong,customer558@example.com,Ipoh,Member
+559,Aisyah Kumar,customer559@example.com,Ipoh,Regular
+560,Farah Hassan,customer560@example.com,Kuala Lumpur,Member
+561,Li Ting Lee,customer561@example.com,Petaling Jaya,Regular
+562,Siti Ibrahim,customer562@example.com,George Town,Regular
+563,Zara Kaur,customer563@example.com,Johor Bahru,Regular
+564,Arjun Chan,customer564@example.com,Kuala Lumpur,Member
+565,Nurul Chan,customer565@example.com,George Town,Regular
+566,Wei Jie Nair,customer566@example.com,Kuching,Member
+567,Chloe Lee,customer567@example.com,Kuala Lumpur,Regular
+568,Hafiz Wong,customer568@example.com,Kuala Lumpur,Regular
+569,Li Ting Rahman,customer569@example.com,Kuala Lumpur,Regular
+570,Yusuf Nair,customer570@example.com,Kuala Lumpur,Business
+571,Li Ting Kaur,customer571@example.com,George Town,Regular
+572,Daniel Kumar,customer572@example.com,Petaling Jaya,Regular
+573,Nurul Hassan,customer573@example.com,Johor Bahru,Regular
+574,Kavitha Wong,customer574@example.com,Johor Bahru,Regular
+575,Daniel Lim,customer575@example.com,Kuching,Regular
+576,Nurul Lim,customer576@example.com,Petaling Jaya,Regular
+577,Li Ting Lee,customer577@example.com,Ipoh,Business
+578,Jia Wei Chan,customer578@example.com,Petaling Jaya,Regular
+579,Amir Abdullah,customer579@example.com,Kuala Lumpur,Business
+580,Aisyah Yap,customer580@example.com,Petaling Jaya,Regular
+581,Jia Wei Ong,customer581@example.com,Johor Bahru,Regular
+582,Mei Ling Lim,customer582@example.com,George Town,Regular
+583,Priya Hassan,customer583@example.com,George Town,Regular
+584,Arjun Chan,customer584@example.com,Kuala Lumpur,Member
+585,Siti Rahman,customer585@example.com,Kuala Lumpur,Member
+586,Aisyah Lee,customer586@example.com,Johor Bahru,Member
+587,Farah Tan,customer587@example.com,Kuala Lumpur,Member
+588,Mei Ling Abdullah,customer588@example.com,Petaling Jaya,Regular
+589,Nurul Ibrahim,customer589@example.com,George Town,Business
+590,Wei Jie Zainal,customer590@example.com,Johor Bahru,Regular
+591,Siti Hassan,customer591@example.com,George Town,Regular
+592,Zara Lee,customer592@example.com,Kota Kinabalu,Member
+593,Daniel Lee,customer593@example.com,George Town,Regular
+594,Chloe Kaur,customer594@example.com,George Town,Business
+595,Jia Wei Hassan,customer595@example.com,George Town,Regular
+596,Hafiz Tan,customer596@example.com,Johor Bahru,Regular
+597,Wei Jie Kaur,customer597@example.com,Kuala Lumpur,Regular
+598,Mei Ling Chan,customer598@example.com,Petaling Jaya,Member
+599,Farah Nair,customer599@example.com,George Town,Business
+600,Chloe Rahman,customer600@example.com,Ipoh,Regular
+601,Xin Yi Hassan,customer601@example.com,Kuching,Regular
+602,Zara Kumar,customer602@example.com,Kota Kinabalu,Regular
+603,Zara Rahman,customer603@example.com,Johor Bahru,Regular
+604,Yusuf Ng,customer604@example.com,George Town,Regular
+605,Kavitha Yap,customer605@example.com,Kota Kinabalu,Regular
+606,Kavitha Zainal,customer606@example.com,Petaling Jaya,Regular
+607,Daniel Lim,customer607@example.com,Johor Bahru,Regular
+608,Divya Lee,customer608@example.com,Kota Kinabalu,Member
+609,Priya Wong,customer609@example.com,Kota Kinabalu,Regular
+610,Divya Yap,customer610@example.com,Ipoh,Member
+611,Zara Tan,customer611@example.com,Kuala Lumpur,Regular
+612,Farah Ng,customer612@example.com,Ipoh,Regular
+613,Li Ting Ong,customer613@example.com,Petaling Jaya,Regular
+614,Yusuf Chan,customer614@example.com,George Town,Regular
+615,Yusuf Raj,customer615@example.com,Kuala Lumpur,Member
+616,Chloe Ibrahim,customer616@example.com,Kuala Lumpur,Regular
+617,Ryan Nair,customer617@example.com,George Town,Member
+618,Wei Jie Chan,customer618@example.com,Petaling Jaya,Regular
+619,Yusuf Kumar,customer619@example.com,Ipoh,Business
+620,Ryan Rahman,customer620@example.com,Petaling Jaya,Regular
+621,Arjun Lim,customer621@example.com,Kuala Lumpur,Regular
+622,Wei Jie Wong,customer622@example.com,Johor Bahru,Business
+623,Chloe Chan,customer623@example.com,George Town,Regular
+624,Ryan Wong,customer624@example.com,Petaling Jaya,Regular
+625,Li Ting Ng,customer625@example.com,Johor Bahru,Member
+626,Priya Cheong,customer626@example.com,Kuala Lumpur,Regular
+627,Siti Ong,customer627@example.com,Petaling Jaya,Regular
+628,Chloe Wong,customer628@example.com,Kuala Lumpur,Regular
+629,Ryan Ng,customer629@example.com,George Town,Regular
+630,Chloe Abdullah,customer630@example.com,Petaling Jaya,Regular
+631,Divya Raj,customer631@example.com,Petaling Jaya,Business
+632,Mei Ling Hassan,customer632@example.com,Kuching,Member
+633,Zara Wong,customer633@example.com,Kuala Lumpur,Member
+634,Arjun Ng,customer634@example.com,Ipoh,Regular
+635,Kavitha Zainal,customer635@example.com,Kuching,Regular
+636,Siti Tan,customer636@example.com,Petaling Jaya,Regular
+637,Jia Wei Hassan,customer637@example.com,Kuala Lumpur,Regular
+638,Daniel Ng,customer638@example.com,Kuala Lumpur,Regular
+639,Aisyah Kumar,customer639@example.com,Kuala Lumpur,Regular
+640,Ryan Lim,customer640@example.com,George Town,Member
+641,Divya Lee,customer641@example.com,Kuala Lumpur,Member
+642,Jia Wei Nair,customer642@example.com,George Town,Regular
+643,Li Ting Abdullah,customer643@example.com,Kuching,Member
+644,Chloe Lim,customer644@example.com,Ipoh,Regular
+645,Arjun Yap,customer645@example.com,Kota Kinabalu,Regular
+646,Yusuf Zainal,customer646@example.com,Johor Bahru,Regular
+647,Farah Raj,customer647@example.com,George Town,Regular
+648,Wei Jie Lim,customer648@example.com,Johor Bahru,Regular
+649,Daniel Abdullah,customer649@example.com,Petaling Jaya,Member
+650,Aisyah Ng,customer650@example.com,Kuala Lumpur,Business
+651,Hafiz Ibrahim,customer651@example.com,Kuala Lumpur,Regular
+652,Wei Jie Lee,customer652@example.com,Petaling Jaya,Regular
+653,Arjun Tan,customer653@example.com,Kuala Lumpur,Regular
+654,Jia Wei Raj,customer654@example.com,Ipoh,Regular
+655,Mei Ling Kaur,customer655@example.com,Johor Bahru,Regular
+656,Hafiz Raj,customer656@example.com,Kuala Lumpur,Regular
+657,Arjun Ng,customer657@example.com,Ipoh,Regular
+658,Jia Wei Abdullah,customer658@example.com,Johor Bahru,Member
+659,Siti Yap,customer659@example.com,Johor Bahru,Regular
+660,Divya Rahman,customer660@example.com,Kuching,Regular
+661,Jia Wei Raj,customer661@example.com,Kuala Lumpur,Member
+662,Wei Jie Chan,customer662@example.com,Kuala Lumpur,Member
+663,Xin Yi Lim,customer663@example.com,Ipoh,Regular
+664,Divya Nair,customer664@example.com,Melaka,Regular
+665,Wei Jie Kaur,customer665@example.com,Kuala Lumpur,Regular
+666,Hafiz Lee,customer666@example.com,Petaling Jaya,Regular
+667,Wei Jie Rahman,customer667@example.com,Melaka,Member
+668,Divya Kumar,customer668@example.com,Kota Kinabalu,Regular
+669,Hafiz Kumar,customer669@example.com,Kuala Lumpur,Regular
+670,Aisyah Cheong,customer670@example.com,Petaling Jaya,Member
+671,Aisyah Lim,customer671@example.com,Petaling Jaya,Regular
+672,Farah Raj,customer672@example.com,Melaka,Regular
+673,Yusuf Ibrahim,customer673@example.com,Petaling Jaya,Regular
+674,Nurul Raj,customer674@example.com,Kuala Lumpur,Regular
+675,Zara Hassan,customer675@example.com,Kuala Lumpur,Member
+676,Zara Ibrahim,customer676@example.com,George Town,Member
+677,Arjun Kaur,customer677@example.com,Johor Bahru,Regular
+678,Priya Kaur,customer678@example.com,Petaling Jaya,Regular
+679,Farah Nair,customer679@example.com,Kuala Lumpur,Regular
+680,Mei Ling Yap,customer680@example.com,George Town,Regular
+681,Amir Abdullah,customer681@example.com,Petaling Jaya,Regular
+682,Nurul Tan,customer682@example.com,Kuala Lumpur,Regular
+683,Li Ting Yap,customer683@example.com,Kuala Lumpur,Regular
+684,Daniel Lee,customer684@example.com,Kuala Lumpur,Regular
+685,Nurul Tan,customer685@example.com,Kuala Lumpur,Regular
+686,Wei Jie Lee,customer686@example.com,Johor Bahru,Regular
+687,Daniel Abdullah,customer687@example.com,George Town,Regular
+688,Hafiz Zainal,customer688@example.com,Johor Bahru,Regular
+689,Hafiz Wong,customer689@example.com,Johor Bahru,Regular
+690,Farah Yap,customer690@example.com,Ipoh,Regular
+691,Priya Ng,customer691@example.com,Johor Bahru,Member
+692,Arjun Lim,customer692@example.com,Ipoh,Regular
+693,Aisyah Kaur,customer693@example.com,Petaling Jaya,Regular
+694,Priya Rahman,customer694@example.com,Kuala Lumpur,Member
+695,Amir Abdullah,customer695@example.com,Melaka,Regular
+696,Hafiz Lim,customer696@example.com,Kuala Lumpur,Member
+697,Nurul Ng,customer697@example.com,Kota Kinabalu,Member
+698,Li Ting Abdullah,customer698@example.com,Kuching,Regular
+699,Yusuf Cheong,customer699@example.com,George Town,Regular
+700,Amir Rahman,customer700@example.com,Petaling Jaya,Regular
+701,Mei Ling Lee,customer701@example.com,Kuching,Regular
+702,Chloe Yap,customer702@example.com,Johor Bahru,Member
+703,Nurul Kumar,customer703@example.com,Kuala Lumpur,Regular
+704,Xin Yi Ng,customer704@example.com,George Town,Business
+705,Jia Wei Rahman,customer705@example.com,Kuala Lumpur,Business
+706,Xin Yi Wong,customer706@example.com,Ipoh,Regular
+707,Chloe Rahman,customer707@example.com,Johor Bahru,Regular
+708,Kavitha Cheong,customer708@example.com,Kuala Lumpur,Regular
+709,Li Ting Nair,customer709@example.com,Petaling Jaya,Regular
+710,Hafiz Raj,customer710@example.com,Petaling Jaya,Member
+711,Yusuf Ong,customer711@example.com,Kota Kinabalu,Regular
+712,Kavitha Nair,customer712@example.com,Ipoh,Member
+713,Farah Ng,customer713@example.com,Kuala Lumpur,Regular
+714,Priya Ibrahim,customer714@example.com,Johor Bahru,Regular
+715,Jia Wei Tan,customer715@example.com,Ipoh,Regular
+716,Nurul Lee,customer716@example.com,Petaling Jaya,Regular
+717,Yusuf Nair,customer717@example.com,Johor Bahru,Member
+718,Priya Tan,customer718@example.com,Johor Bahru,Member
+719,Hafiz Kumar,customer719@example.com,Petaling Jaya,Regular
+720,Chloe Lim,customer720@example.com,Kota Kinabalu,Regular
+721,Daniel Nair,customer721@example.com,George Town,Regular
+722,Ryan Zainal,customer722@example.com,Kuala Lumpur,Regular
+723,Hafiz Tan,customer723@example.com,Kuching,Regular
+724,Daniel Kaur,customer724@example.com,Johor Bahru,Regular
+725,Daniel Cheong,customer725@example.com,Kuala Lumpur,Regular
+726,Li Ting Ong,customer726@example.com,Kuala Lumpur,Member
+727,Priya Hassan,customer727@example.com,Kuala Lumpur,Regular
+728,Ryan Yap,customer728@example.com,Kuching,Regular
+729,Yusuf Ibrahim,customer729@example.com,Petaling Jaya,Member
+730,Xin Yi Rahman,customer730@example.com,Johor Bahru,Member
+731,Arjun Ng,customer731@example.com,Petaling Jaya,Regular
+732,Nurul Abdullah,customer732@example.com,George Town,Business
+733,Siti Raj,customer733@example.com,Kuala Lumpur,Regular
+734,Jia Wei Lee,customer734@example.com,Kuala Lumpur,Regular
+735,Aisyah Abdullah,customer735@example.com,George Town,Regular
+736,Yusuf Lee,customer736@example.com,Kuching,Member
+737,Nurul Nair,customer737@example.com,Kuala Lumpur,Regular
+738,Siti Hassan,customer738@example.com,Kota Kinabalu,Regular
+739,Xin Yi Yap,customer739@example.com,Johor Bahru,Regular
+740,Siti Zainal,customer740@example.com,Johor Bahru,Regular
+741,Divya Yap,customer741@example.com,Kuala Lumpur,Regular
+742,Daniel Rahman,customer742@example.com,Kuala Lumpur,Regular
+743,Hafiz Hassan,customer743@example.com,Petaling Jaya,Regular
+744,Zara Kaur,customer744@example.com,Ipoh,Regular
+745,Hafiz Tan,customer745@example.com,Kuala Lumpur,Regular
+746,Xin Yi Lee,customer746@example.com,Kuching,Regular
+747,Daniel Kumar,customer747@example.com,Kuala Lumpur,Member
+748,Nurul Kumar,customer748@example.com,Kota Kinabalu,Regular
+749,Hafiz Abdullah,customer749@example.com,Kuala Lumpur,Regular
+750,Arjun Lee,customer750@example.com,Petaling Jaya,Regular
+751,Jia Wei Yap,customer751@example.com,Melaka,Regular
+752,Kavitha Kaur,customer752@example.com,Kuala Lumpur,Business
+753,Daniel Kumar,customer753@example.com,George Town,Regular
+754,Daniel Kaur,customer754@example.com,Ipoh,Regular
+755,Wei Jie Lim,customer755@example.com,Kuala Lumpur,Regular
+756,Siti Abdullah,customer756@example.com,Kuala Lumpur,Business
+757,Xin Yi Raj,customer757@example.com,Johor Bahru,Business
+758,Jia Wei Ong,customer758@example.com,Kota Kinabalu,Regular
+759,Daniel Kaur,customer759@example.com,George Town,Member
+760,Priya Lim,customer760@example.com,George Town,Regular
+761,Arjun Hassan,customer761@example.com,Kuala Lumpur,Regular
+762,Li Ting Zainal,customer762@example.com,Kuala Lumpur,Regular
+763,Li Ting Rahman,customer763@example.com,George Town,Member
+764,Ryan Rahman,customer764@example.com,Ipoh,Member
+765,Li Ting Wong,customer765@example.com,Ipoh,Regular
+766,Farah Tan,customer766@example.com,Kota Kinabalu,Member
+767,Ryan Ng,customer767@example.com,Johor Bahru,Regular
+768,Yusuf Ng,customer768@example.com,Kuala Lumpur,Regular
+769,Siti Lim,customer769@example.com,George Town,Member
+770,Kavitha Chan,customer770@example.com,Kuching,Regular
+771,Mei Ling Lee,customer771@example.com,Petaling Jaya,Member
+772,Aisyah Kaur,customer772@example.com,Ipoh,Regular
+773,Li Ting Chan,customer773@example.com,Johor Bahru,Member
+774,Daniel Kumar,customer774@example.com,Kuching,Regular
+775,Zara Abdullah,customer775@example.com,Johor Bahru,Regular
+776,Hafiz Zainal,customer776@example.com,Johor Bahru,Member
+777,Li Ting Nair,customer777@example.com,Kuala Lumpur,Regular
+778,Aisyah Cheong,customer778@example.com,Johor Bahru,Member
+779,Wei Jie Zainal,customer779@example.com,Ipoh,Regular
+780,Hafiz Lee,customer780@example.com,Ipoh,Regular
+781,Divya Ong,customer781@example.com,Ipoh,Business
+782,Aisyah Lim,customer782@example.com,Petaling Jaya,Regular
+783,Xin Yi Ong,customer783@example.com,Melaka,Regular
+784,Priya Ibrahim,customer784@example.com,Kuala Lumpur,Member
+785,Hafiz Kaur,customer785@example.com,George Town,Regular
+786,Amir Ng,customer786@example.com,Johor Bahru,Regular
+787,Mei Ling Ibrahim,customer787@example.com,Kuching,Regular
+788,Xin Yi Yap,customer788@example.com,Petaling Jaya,Regular
+789,Wei Jie Yap,customer789@example.com,Kuala Lumpur,Regular
+790,Li Ting Chan,customer790@example.com,Johor Bahru,Regular
+791,Amir Kumar,customer791@example.com,Kuala Lumpur,Regular
+792,Ryan Lee,customer792@example.com,Kuala Lumpur,Regular
+793,Li Ting Chan,customer793@example.com,Johor Bahru,Regular
+794,Divya Hassan,customer794@example.com,George Town,Regular
+795,Siti Rahman,customer795@example.com,Kuala Lumpur,Business
+796,Chloe Ibrahim,customer796@example.com,Ipoh,Regular
+797,Aisyah Ong,customer797@example.com,Melaka,Business
+798,Jia Wei Lee,customer798@example.com,Petaling Jaya,Member
+799,Aisyah Ng,customer799@example.com,Kuala Lumpur,Regular
+800,Ryan Tan,customer800@example.com,Kuala Lumpur,Regular
+801,Siti Lee,customer801@example.com,George Town,Member
+802,Hafiz Chan,customer802@example.com,Petaling Jaya,Regular
+803,Yusuf Lee,customer803@example.com,Kuala Lumpur,Regular
+804,Yusuf Raj,customer804@example.com,Kuching,Regular
+805,Chloe Hassan,customer805@example.com,Petaling Jaya,Regular
+806,Zara Abdullah,customer806@example.com,Petaling Jaya,Member
+807,Hafiz Rahman,customer807@example.com,Kuala Lumpur,Member
+808,Jia Wei Tan,customer808@example.com,Johor Bahru,Regular
+809,Zara Tan,customer809@example.com,Ipoh,Regular
+810,Mei Ling Kumar,customer810@example.com,Ipoh,Regular
+811,Siti Lee,customer811@example.com,Johor Bahru,Regular
+812,Zara Chan,customer812@example.com,Kuala Lumpur,Regular
+813,Wei Jie Yap,customer813@example.com,George Town,Member
+814,Kavitha Hassan,customer814@example.com,Kuala Lumpur,Regular
+815,Chloe Cheong,customer815@example.com,George Town,Regular
+816,Divya Ibrahim,customer816@example.com,Kuala Lumpur,Member
+817,Yusuf Kaur,customer817@example.com,Johor Bahru,Regular
+818,Priya Abdullah,customer818@example.com,Kuala Lumpur,Regular
+819,Mei Ling Tan,customer819@example.com,Johor Bahru,Regular
+820,Amir Lee,customer820@example.com,Petaling Jaya,Regular
+821,Yusuf Lim,customer821@example.com,Petaling Jaya,Regular
+822,Priya Hassan,customer822@example.com,Petaling Jaya,Regular
+823,Zara Abdullah,customer823@example.com,Petaling Jaya,Regular
+824,Mei Ling Raj,customer824@example.com,Johor Bahru,Regular
+825,Xin Yi Ong,customer825@example.com,Kuala Lumpur,Regular
+826,Chloe Ong,customer826@example.com,Melaka,Regular
+827,Jia Wei Lim,customer827@example.com,Kuala Lumpur,Regular
+828,Chloe Chan,customer828@example.com,Kuala Lumpur,Regular
+829,Kavitha Ong,customer829@example.com,Kuala Lumpur,Regular
+830,Divya Ibrahim,customer830@example.com,George Town,Regular
+831,Hafiz Wong,customer831@example.com,Kuala Lumpur,Regular
+832,Daniel Lee,customer832@example.com,Johor Bahru,Member
+833,Kavitha Raj,customer833@example.com,Johor Bahru,Regular
+834,Ryan Chan,customer834@example.com,Kuala Lumpur,Member
+835,Mei Ling Kaur,customer835@example.com,Kuching,Regular
+836,Yusuf Zainal,customer836@example.com,Melaka,Regular
+837,Li Ting Raj,customer837@example.com,Kuala Lumpur,Regular
+838,Jia Wei Abdullah,customer838@example.com,Johor Bahru,Regular
+839,Hafiz Kaur,customer839@example.com,Melaka,Regular
+840,Priya Rahman,customer840@example.com,Kuala Lumpur,Member
+841,Farah Lee,customer841@example.com,Kuala Lumpur,Regular
+842,Siti Abdullah,customer842@example.com,George Town,Regular
+843,Daniel Tan,customer843@example.com,Petaling Jaya,Regular
+844,Mei Ling Rahman,customer844@example.com,Johor Bahru,Regular
+845,Zara Lim,customer845@example.com,Kuala Lumpur,Regular
+846,Xin Yi Wong,customer846@example.com,Petaling Jaya,Regular
+847,Arjun Kaur,customer847@example.com,George Town,Member
+848,Kavitha Zainal,customer848@example.com,Kuala Lumpur,Regular
+849,Xin Yi Ong,customer849@example.com,Ipoh,Regular
+850,Aisyah Hassan,customer850@example.com,Kuala Lumpur,Regular
+851,Yusuf Hassan,customer851@example.com,George Town,Regular
+852,Li Ting Ong,customer852@example.com,Kuala Lumpur,Member
+853,Li Ting Ibrahim,customer853@example.com,Kuala Lumpur,Regular
+854,Siti Tan,customer854@example.com,Kuala Lumpur,Regular
+855,Li Ting Yap,customer855@example.com,Petaling Jaya,Regular
+856,Zara Tan,customer856@example.com,Petaling Jaya,Regular
+857,Aisyah Abdullah,customer857@example.com,Kuala Lumpur,Regular
+858,Wei Jie Rahman,customer858@example.com,Kuala Lumpur,Member
+859,Xin Yi Wong,customer859@example.com,Kuala Lumpur,Regular
+860,Siti Chan,customer860@example.com,Kuala Lumpur,Member
+861,Zara Abdullah,customer861@example.com,George Town,Regular
+862,Mei Ling Raj,customer862@example.com,Kuala Lumpur,Member
+863,Li Ting Hassan,customer863@example.com,Petaling Jaya,Regular
+864,Li Ting Abdullah,customer864@example.com,Melaka,Member
+865,Jia Wei Lee,customer865@example.com,Kuala Lumpur,Regular
+866,Yusuf Nair,customer866@example.com,George Town,Regular
+867,Arjun Yap,customer867@example.com,Kuala Lumpur,Regular
+868,Mei Ling Kaur,customer868@example.com,Kuala Lumpur,Member
+869,Jia Wei Kumar,customer869@example.com,Kuala Lumpur,Regular
+870,Ryan Cheong,customer870@example.com,Petaling Jaya,Business
+871,Arjun Chan,customer871@example.com,Melaka,Member
+872,Mei Ling Ng,customer872@example.com,Petaling Jaya,Regular
+873,Jia Wei Ong,customer873@example.com,Johor Bahru,Regular
+874,Aisyah Nair,customer874@example.com,Ipoh,Regular
+875,Wei Jie Abdullah,customer875@example.com,Ipoh,Regular
+876,Daniel Cheong,customer876@example.com,Johor Bahru,Regular
+877,Mei Ling Ng,customer877@example.com,Ipoh,Regular
+878,Chloe Yap,customer878@example.com,Kuala Lumpur,Member
+879,Xin Yi Wong,customer879@example.com,Kota Kinabalu,Regular
+880,Divya Tan,customer880@example.com,Ipoh,Regular
+881,Li Ting Hassan,customer881@example.com,Kuching,Regular
+882,Yusuf Lim,customer882@example.com,George Town,Regular
+883,Mei Ling Yap,customer883@example.com,George Town,Regular
+884,Divya Chan,customer884@example.com,Johor Bahru,Regular
+885,Xin Yi Raj,customer885@example.com,Johor Bahru,Regular
+886,Zara Nair,customer886@example.com,George Town,Member
+887,Chloe Yap,customer887@example.com,Kuching,Regular
+888,Chloe Kumar,customer888@example.com,Kuala Lumpur,Regular
+889,Nurul Abdullah,customer889@example.com,Petaling Jaya,Regular
+890,Kavitha Abdullah,customer890@example.com,Kuala Lumpur,Regular
+891,Xin Yi Abdullah,customer891@example.com,Kuala Lumpur,Regular
+892,Aisyah Wong,customer892@example.com,George Town,Regular
+893,Divya Yap,customer893@example.com,Kuala Lumpur,Regular
+894,Jia Wei Kaur,customer894@example.com,Kuala Lumpur,Member
+895,Kavitha Yap,customer895@example.com,Kota Kinabalu,Regular
+896,Li Ting Cheong,customer896@example.com,Petaling Jaya,Regular
+897,Siti Ng,customer897@example.com,Petaling Jaya,Member
+898,Hafiz Yap,customer898@example.com,Kuala Lumpur,Regular
+899,Siti Lim,customer899@example.com,Johor Bahru,Member
+900,Aisyah Tan,customer900@example.com,Kuala Lumpur,Regular
+901,Aisyah Wong,customer901@example.com,Kuala Lumpur,Member
+902,Nurul Tan,customer902@example.com,Petaling Jaya,Member
+903,Ryan Raj,customer903@example.com,Johor Bahru,Regular
+904,Siti Ng,customer904@example.com,Johor Bahru,Regular
+905,Ryan Rahman,customer905@example.com,Kuala Lumpur,Regular
+906,Farah Ng,customer906@example.com,Petaling Jaya,Regular
+907,Chloe Abdullah,customer907@example.com,Ipoh,Regular
+908,Nurul Zainal,customer908@example.com,Kuala Lumpur,Regular
+909,Kavitha Ng,customer909@example.com,Kota Kinabalu,Regular
+910,Divya Raj,customer910@example.com,George Town,Member
+911,Priya Hassan,customer911@example.com,Kuching,Regular
+912,Wei Jie Ibrahim,customer912@example.com,Johor Bahru,Regular
+913,Yusuf Raj,customer913@example.com,Kota Kinabalu,Regular
+914,Daniel Zainal,customer914@example.com,Johor Bahru,Regular
+915,Arjun Lim,customer915@example.com,Kuala Lumpur,Regular
+916,Aisyah Yap,customer916@example.com,Petaling Jaya,Regular
+917,Nurul Zainal,customer917@example.com,Ipoh,Regular
+918,Daniel Tan,customer918@example.com,George Town,Regular
+919,Wei Jie Tan,customer919@example.com,Kuala Lumpur,Regular
+920,Kavitha Kumar,customer920@example.com,Kuala Lumpur,Regular
+921,Kavitha Tan,customer921@example.com,Kuala Lumpur,Regular
+922,Wei Jie Lim,customer922@example.com,Kuala Lumpur,Business
+923,Kavitha Zainal,customer923@example.com,Kuala Lumpur,Regular
+924,Yusuf Chan,customer924@example.com,George Town,Member
+925,Li Ting Chan,customer925@example.com,Petaling Jaya,Regular
+926,Mei Ling Lim,customer926@example.com,Johor Bahru,Regular
+927,Siti Kaur,customer927@example.com,Kuala Lumpur,Member
+928,Jia Wei Kaur,customer928@example.com,Kuala Lumpur,Regular
+929,Li Ting Nair,customer929@example.com,Kuala Lumpur,Regular
+930,Daniel Wong,customer930@example.com,Johor Bahru,Regular
+931,Nurul Hassan,customer931@example.com,Petaling Jaya,Regular
+932,Hafiz Wong,customer932@example.com,George Town,Regular
+933,Siti Zainal,customer933@example.com,Kuala Lumpur,Regular
+934,Yusuf Zainal,customer934@example.com,Johor Bahru,Regular
+935,Li Ting Ibrahim,customer935@example.com,Kuala Lumpur,Regular
+936,Siti Ng,customer936@example.com,Petaling Jaya,Regular
+937,Siti Ng,customer937@example.com,Petaling Jaya,Regular
+938,Priya Kumar,customer938@example.com,Kuching,Regular
+939,Wei Jie Raj,customer939@example.com,Petaling Jaya,Regular
+940,Zara Nair,customer940@example.com,Ipoh,Member
+941,Jia Wei Rahman,customer941@example.com,Petaling Jaya,Member
+942,Xin Yi Raj,customer942@example.com,Johor Bahru,Member
+943,Hafiz Tan,customer943@example.com,George Town,Regular
+944,Nurul Ibrahim,customer944@example.com,Petaling Jaya,Regular
+945,Arjun Hassan,customer945@example.com,Kuala Lumpur,Regular
+946,Kavitha Ng,customer946@example.com,Kuching,Regular
+947,Siti Zainal,customer947@example.com,George Town,Regular
+948,Jia Wei Abdullah,customer948@example.com,Kuala Lumpur,Regular
+949,Amir Hassan,customer949@example.com,Ipoh,Regular
+950,Jia Wei Rahman,customer950@example.com,Kota Kinabalu,Member
+951,Ryan Zainal,customer951@example.com,Kuala Lumpur,Member
+952,Farah Abdullah,customer952@example.com,Kuala Lumpur,Regular
+953,Mei Ling Rahman,customer953@example.com,Petaling Jaya,Regular
+954,Arjun Rahman,customer954@example.com,Kota Kinabalu,Regular
+955,Amir Ng,customer955@example.com,Johor Bahru,Regular
+956,Daniel Nair,customer956@example.com,Kuala Lumpur,Regular
+957,Kavitha Kaur,customer957@example.com,Kuala Lumpur,Business
+958,Priya Lee,customer958@example.com,George Town,Member
+959,Xin Yi Wong,customer959@example.com,Petaling Jaya,Regular
+960,Kavitha Kaur,customer960@example.com,George Town,Regular
+961,Xin Yi Chan,customer961@example.com,Kuala Lumpur,Regular
+962,Kavitha Yap,customer962@example.com,Kuala Lumpur,Regular
+963,Nurul Abdullah,customer963@example.com,Kuching,Regular
+964,Aisyah Rahman,customer964@example.com,Kuching,Regular
+965,Siti Rahman,customer965@example.com,Kuala Lumpur,Regular
+966,Nurul Chan,customer966@example.com,Johor Bahru,Regular
+967,Hafiz Kumar,customer967@example.com,Kuching,Regular
+968,Mei Ling Wong,customer968@example.com,Kuala Lumpur,Regular
+969,Kavitha Cheong,customer969@example.com,Kuala Lumpur,Member
+970,Li Ting Kumar,customer970@example.com,George Town,Regular
+971,Farah Yap,customer971@example.com,Ipoh,Member
+972,Divya Rahman,customer972@example.com,Melaka,Member
+973,Arjun Ibrahim,customer973@example.com,Melaka,Regular
+974,Li Ting Lim,customer974@example.com,Kuala Lumpur,Regular
+975,Farah Ong,customer975@example.com,Petaling Jaya,Regular
+976,Priya Zainal,customer976@example.com,Petaling Jaya,Regular
+977,Daniel Wong,customer977@example.com,Petaling Jaya,Regular
+978,Jia Wei Ng,customer978@example.com,George Town,Regular
+979,Siti Ng,customer979@example.com,Kuala Lumpur,Regular
+980,Priya Abdullah,customer980@example.com,Petaling Jaya,Member
+981,Nurul Hassan,customer981@example.com,Johor Bahru,Regular
+982,Chloe Zainal,customer982@example.com,Ipoh,Member
+983,Ryan Nair,customer983@example.com,Petaling Jaya,Regular
+984,Amir Chan,customer984@example.com,Kuala Lumpur,Regular
+985,Ryan Kumar,customer985@example.com,George Town,Regular
+986,Arjun Nair,customer986@example.com,Petaling Jaya,Regular
+987,Nurul Tan,customer987@example.com,Johor Bahru,Regular
+988,Zara Cheong,customer988@example.com,Ipoh,Regular
+989,Mei Ling Chan,customer989@example.com,Kuala Lumpur,Member
+990,Priya Lim,customer990@example.com,Kuala Lumpur,Member
+991,Mei Ling Rahman,customer991@example.com,Petaling Jaya,Regular
+992,Priya Chan,customer992@example.com,Petaling Jaya,Regular
+993,Zara Ng,customer993@example.com,Johor Bahru,Regular
+994,Jia Wei Chan,customer994@example.com,Kuala Lumpur,Member
+995,Farah Raj,customer995@example.com,Kota Kinabalu,Regular
+996,Jia Wei Kumar,customer996@example.com,Kuala Lumpur,Regular
+997,Zara Lim,customer997@example.com,Johor Bahru,Regular
+998,Kavitha Cheong,customer998@example.com,Johor Bahru,Regular
+999,Zara Lee,customer999@example.com,George Town,Business
+1000,Amir Yap,customer1000@example.com,Kota Kinabalu,Regular
