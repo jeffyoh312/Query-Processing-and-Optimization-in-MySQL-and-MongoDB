@@ -199,3 +199,13 @@ Both databases rejected all five invalid orders. MySQL also blocked the read-onl
 - Times include the Python drivers, which matters most for queries that take only a few milliseconds.
 - Timings with 500,000 orders varied more than with the smaller datasets.
 - The databases are compared with one set of versions and settings. Other configurations may give different results.
+
+## 12. Contributors
+
+This was a group project for SEG2102 Database Management Systems at Sunway University.
+
+| Contributor | GitHub |
+| --- | --- |
+| Khaled Morshed | [@jeffyoh312](https://github.com/jeffyoh312) |
+| Douglas J. Sibert | [@DouglasJohnSibert](https://github.com/DouglasJohnSibert) |
+| Eric Sia Sze Pin | [@ericqaspiel](https://github.com/ericqaspiel) |
